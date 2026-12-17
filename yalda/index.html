@@ -477,6 +477,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 .send-step b { color: var(--pom); }
 .send-alt { font-size: .85em; color: var(--text-light); margin-top: 6px; }
 .linkish { background: none; border: 0; padding: 0; color: var(--pom); text-decoration: underline; font: inherit; cursor: pointer; }
+.send-step[hidden], .send-hint[hidden] { display: none; }
 .send-hint { font-size: .8em; color: var(--text-light); margin-top: 8px; }
 </style>
 </head>
@@ -573,7 +574,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 
       <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button><div class="send-hint">Opens your email app with your RSVP filled in.</div></div>
+      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button><div class="send-hint" id="sendHint">Opens your email app with your RSVP filled in.</div></div>
       <div class="form-msg" id="formMsg" role="status"></div>
     </form>
 
@@ -699,8 +700,10 @@ const EVENT = {
   ]
 };
 
-/* RSVPs: pressing Send opens the guest's email app with the RSVP written out,
-   addressed to this email. They press send there to finish. */
+/* RSVPs: with a Formspree form ID, Send RSVP submits straight from the page and
+   Formspree emails it to you. Without one (or if Formspree fails), it opens the
+   guest's email app with the RSVP written out, addressed to RSVP_EMAIL. */
+const FORMSPREE_ID = "";   // the part after formspree.io/f/
 const RSVP_EMAIL = "jay@thenemangroup.com";
 
 /* ═══════════════════════════════════════════════════════════ */
@@ -852,8 +855,29 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
     if (!row.contact) { return fail("Please add a phone number or email.", form.contact); }
 
     const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
+    let sent = false;
     try {
-      openEmail(row);
+      if (FORMSPREE_ID) {
+        try {
+          const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: mailSubject(row),
+              Name: row.name,
+              Coming: { yes: "Yes", maybe: "Maybe", no: "Can't make it" }[row.attending],
+              "Plus-ones": row.plus_ones,
+              "Plus-one names": row.plus_one_names.join(", ") || "none",
+              Contact: row.contact,
+              Sharing: row.bringing || "",
+              Note: row.note || ""
+            })
+          });
+          sent = res.ok;
+        } catch (_) { sent = false; }
+      }
+      row.sent = sent;
+      if (!sent) openEmail(row);
       try { localStorage.setItem("yalda-rsvp", JSON.stringify(row)); } catch (_) {}
       showThanks(row);
     } catch (err) {
@@ -879,9 +903,11 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
       row.note ? "Note: " + row.note : ""
     ].filter(Boolean).join("\n");
   }
+  function mailSubject(row) {
+    return "Yalda RSVP: " + row.name + " (" + ({ yes: "yes", maybe: "maybe", no: "no" }[row.attending]) + (row.plus_ones ? ", +" + row.plus_ones : "") + ")";
+  }
   function mailHref(row) {
-    const subject = "Yalda RSVP: " + row.name + " (" + ({ yes: "yes", maybe: "maybe", no: "no" }[row.attending]) + (row.plus_ones ? ", +" + row.plus_ones : "") + ")";
-    return "mailto:" + RSVP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(rsvpText(row));
+    return "mailto:" + RSVP_EMAIL + "?subject=" + encodeURIComponent(mailSubject(row)) + "&body=" + encodeURIComponent(rsvpText(row));
   }
   function openEmail(row) { location.href = mailHref(row); }
 
@@ -897,8 +923,11 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
         (row.plus_one_names.length ? ": you, " + row.plus_one_names.join(", ") : "") + ".";
     }
     $("#mailAgain").href = mailHref(row);
+    $(".send-step").hidden = !!row.sent;
     if (scroll) $("#tab-invite").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  if (FORMSPREE_ID) $("#sendHint").hidden = true;
 
   $("#copyRsvp").addEventListener("click", async () => {
     try {
