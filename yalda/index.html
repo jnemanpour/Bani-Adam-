@@ -472,6 +472,12 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
   }
 }
 .hero-invite { color: #F6DFA8; }
+
+.send-step { margin: 14px auto 6px; max-width: 480px; padding: 14px 18px; border-radius: 14px; background: var(--gold-pale); border: 1px solid rgba(196,154,60,0.3); color: var(--text-medium); font-size: .95em; }
+.send-step b { color: var(--pom); }
+.send-alt { font-size: .85em; color: var(--text-light); margin-top: 6px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--pom); text-decoration: underline; font: inherit; cursor: pointer; }
+.send-hint { font-size: .8em; color: var(--text-light); margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -567,7 +573,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 
       <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button></div>
+      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button><div class="send-hint">Opens your email app with your RSVP filled in.</div></div>
       <div class="form-msg" id="formMsg" role="status"></div>
     </form>
 
@@ -575,6 +581,10 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
       <span class="fa" lang="fa">یلدا مبارک</span>
       <div class="big" id="thanksTitle"></div>
       <p id="thanksBody"></p>
+      <div class="send-step">
+        <b>One more step:</b> your email app should have opened with your RSVP written out. Press send there so it reaches us.
+        <div class="send-alt">Didn't open? <a href="#" id="mailAgain">Try again</a>, <button type="button" class="linkish" id="copyRsvp">copy your RSVP</button>, or email it to <span data-fill="rsvpEmail"></span>.</div>
+      </div>
       <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
     </div>
   </div>
@@ -689,9 +699,9 @@ const EVENT = {
   ]
 };
 
-/* RSVPs go to Formspree, which emails each one to the hosts and keeps a list.
-   Paste the form ID (the part after formspree.io/f/). Empty = preview mode. */
-const FORMSPREE_ID = "";
+/* RSVPs: pressing Send opens the guest's email app with the RSVP written out,
+   addressed to this email. They press send there to finish. */
+const RSVP_EMAIL = "jay@thenemangroup.com";
 
 /* ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -708,7 +718,7 @@ const FORMSPREE_ID = "";
     inviteLine: EVENT.hosts + " invite you to join us for the longest night of the year and our first celebration of Yalda.",
     dateLine: fmt({ weekday: "long", month: "long", day: "numeric" }) + " · " + fmt({ hour: "numeric", minute: "2-digit" }).replace(":00", "").toLowerCase(),
     dateShort: fmt({ weekday: "long", month: "long", day: "numeric" }),
-    timeLine: EVENT.timeLine, address: EVENT.address, rsvpBy: EVENT.rsvpBy,
+    timeLine: EVENT.timeLine, address: EVENT.address, rsvpBy: EVENT.rsvpBy, rsvpEmail: RSVP_EMAIL,
     hostLine: EVENT.hosts
   };
   document.querySelectorAll("[data-fill]").forEach((el) => {
@@ -820,7 +830,7 @@ const FORMSPREE_ID = "";
   }
   form.querySelectorAll('input[name=attending]').forEach((r) => r.addEventListener("change", syncAttending));
 
-  const configured = !!FORMSPREE_ID;
+  
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -843,28 +853,9 @@ const FORMSPREE_ID = "";
 
     const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
     try {
-      if (configured) {
-        const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: "Yalda RSVP: " + row.name + " (" + row.attending + (row.plus_ones ? ", +" + row.plus_ones : "") + ")",
-            Name: row.name,
-            Coming: row.attending,
-            "Plus-ones": row.plus_ones,
-            "Plus-one names": row.plus_one_names.join(", ") || "none",
-            Contact: row.contact,
-            "Sharing": row.bringing || "",
-            Note: row.note || ""
-          })
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-      } else {
-        await new Promise((r) => setTimeout(r, 600));
-        console.info("Preview mode: RSVP not saved", row);
-      }
+      openEmail(row);
       try { localStorage.setItem("yalda-rsvp", JSON.stringify(row)); } catch (_) {}
-      showThanks(row, !configured);
+      showThanks(row);
     } catch (err) {
       fail("Something went wrong. Please try again, or just text Jay.");
     } finally {
@@ -877,7 +868,24 @@ const FORMSPREE_ID = "";
     if (focusEl) focusEl.focus();
   }
 
-  function showThanks(row, preview, scroll = true) {
+  function rsvpText(row) {
+    const coming = { yes: "Yes", maybe: "Maybe", no: "Can't make it" }[row.attending];
+    return [
+      "Name: " + row.name,
+      "Coming: " + coming,
+      "Plus-ones: " + row.plus_ones + (row.plus_one_names.length ? " (" + row.plus_one_names.join(", ") + ")" : ""),
+      "Contact: " + row.contact,
+      row.bringing ? "Sharing: " + row.bringing : "",
+      row.note ? "Note: " + row.note : ""
+    ].filter(Boolean).join("\n");
+  }
+  function mailHref(row) {
+    const subject = "Yalda RSVP: " + row.name + " (" + ({ yes: "yes", maybe: "maybe", no: "no" }[row.attending]) + (row.plus_ones ? ", +" + row.plus_ones : "") + ")";
+    return "mailto:" + RSVP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(rsvpText(row));
+  }
+  function openEmail(row) { location.href = mailHref(row); }
+
+  function showThanks(row, scroll = true) {
     form.hidden = true; $("#thanks").hidden = false;
     const first = row.name.split(" ")[0], n = 1 + row.plus_ones;
     if (row.attending === "no") {
@@ -888,9 +896,17 @@ const FORMSPREE_ID = "";
       $("#thanksBody").textContent = "Got you down for " + n + (n === 1 ? "" : " people") +
         (row.plus_one_names.length ? ": you, " + row.plus_one_names.join(", ") : "") + ".";
     }
-    if (preview) $("#thanksBody").textContent += " (Preview only, this wasn't saved.)";
+    $("#mailAgain").href = mailHref(row);
     if (scroll) $("#tab-invite").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  $("#copyRsvp").addEventListener("click", async () => {
+    try {
+      const prev = JSON.parse(localStorage.getItem("yalda-rsvp") || "null");
+      await navigator.clipboard.writeText(rsvpText(prev));
+      $("#copyRsvp").textContent = "copied";
+    } catch (_) { $("#copyRsvp").textContent = "copy didn't work"; }
+  });
 
   $("#editRsvp").addEventListener("click", (e) => {
     e.preventDefault();
@@ -908,7 +924,7 @@ const FORMSPREE_ID = "";
       const r = form.querySelector('input[name=attending][value="' + prev.attending + '"]'); if (r) r.checked = true;
       plus = Math.min(prev.plus_ones || 0, MAX_PLUS); renderGuests();
       names.querySelectorAll("input").forEach((inp, i) => (inp.value = (prev.plus_one_names || [])[i] || ""));
-      showThanks(prev, false, false);
+      showThanks(prev, false);
     }
   } catch (_) {}
   syncAttending();
