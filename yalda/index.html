@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shab-e Yalda · The Longest Night</title>
-<meta name="claude:search" content="An invitation page for a Shab-e Yalda winter solstice gathering, with an RSVP form for guests and their plus-ones. It covers the history and traditions of Yalda and has a Fal-e Hafez poetry fortune button. Dark burgundy and candlelit pomegranate artwork with cream section cards.">
-<meta name="description" content="A Yalda soirée on the longest night of the year. Monday, December 21. Lounging, pomegranates, poetry and candlelight.">
-<meta property="og:title" content="Shab-e Yalda · The Longest Night">
-<meta property="og:description" content="A Yalda soirée · Monday, December 21 · Lounging on cushions, pomegranates, Hafez and candlelight. Please RSVP.">
+<title>Jay's First Yalda</title>
+<meta name="claude:search" content="An invitation page for a Yalda night, the Persian winter solstice gathering, with an RSVP form for guests and their plus-ones. Tabs cover the evening, the history of Yalda, the sofreh spread and a Fal-e Hafez poetry fortune. Dark burgundy, candlelit pomegranate artwork with cream cards.">
+<meta name="description" content="Jay's first Yalda. Monday, December 21 in Los Angeles. Friends welcome. Bring a poem, a story or a song to share.">
+<meta property="og:title" content="Jay's First Yalda">
+<meta property="og:description" content="Monday, December 21 in Los Angeles. Pomegranates, poetry and the longest night of the year. Friends welcome. Please RSVP.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,6 +79,7 @@ a { color: var(--pom); }
   color: var(--gold-light); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap;
 }
 .nav-logo .fa { color: var(--rose); font-size: 1.15em; font-weight: 400; }
+.nav-rsvp { padding: 8px 20px; }
 .nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
 .nav-links a {
   display: block; padding: 9px 13px; color: #F2E6DA; text-decoration: none;
@@ -95,10 +96,10 @@ a { color: var(--pom); }
 /* ════════ HERO ════════ */
 .hero {
   position: relative; overflow: hidden; color: #fff;
-  border-radius: 24px; margin-bottom: 40px;
+  border-radius: 24px; margin-bottom: 0;
   background: var(--night-grad);
   box-shadow: 0 10px 44px rgba(22,10,14,0.35);
-  display: grid; grid-template-columns: 1fr 1fr; min-height: 740px;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 520px;
 }
 .hero-art { position: relative; min-height: 100%; }
 .hero-art img {
@@ -124,8 +125,8 @@ a { color: var(--pom); }
 @keyframes twinkle { 0%,100% { opacity: 0; } 50% { opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .stars i { animation: none; opacity: .4; } }
 
-.hero-content { position: relative; z-index: 1; padding: 54px 30px 40px; text-align: center; }
-.arch-frame { max-width: 540px; margin: 0 auto; padding: 44px 30px 30px; position: relative; }
+.hero-content { position: relative; z-index: 1; padding: 34px 24px 18px; text-align: center; }
+.arch-frame { max-width: 540px; margin: 0 auto; padding: 40px 20px 10px; position: relative; }
 .arch-frame::before {
   content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: 340px; height: 210px; border: 2px solid rgba(228,200,122,0.32); border-bottom: none;
@@ -153,7 +154,7 @@ a { color: var(--pom); }
 .hero-ornament { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold-light); opacity: .7; }
 .hero-ornament .line { width: 60px; height: 1px; background: var(--gold-light); }
 .hero-actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.hero-foot { position: relative; z-index: 1; padding: 0 24px 40px; display: flex; justify-content: center; }
+.hero-foot { position: relative; z-index: 1; padding: 0 24px 30px; display: flex; justify-content: center; }
 .countdown {
   display: inline-flex; gap: 18px; padding: 12px 22px; border-radius: 16px;
   background: rgba(22,10,14,0.62); backdrop-filter: blur(6px); border: 1px solid rgba(228,200,122,0.25);
@@ -164,8 +165,8 @@ a { color: var(--pom); }
 .countdown.done { font-size: 1.2em; font-style: italic; }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-art { min-height: 0; margin-top: -80px; }
-  .hero-art img { position: static; height: auto; aspect-ratio: 1122 / 900; object-position: 50% 100%;
+  .hero-art { min-height: 0; margin-top: -40px; }
+  .hero-art img { position: static; height: auto; aspect-ratio: 1122 / 640; object-position: 50% 100%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
   .stars { inset: 0 0 50% 0; }
   .hero-foot { padding-bottom: 8px; }
@@ -367,205 +368,114 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 .footer { text-align: center; padding: 30px 20px 40px; color: var(--text-light); font-family: 'Cormorant Garamond', serif; font-size: 1.3em; font-style: italic; }
 .footer .fa { display: block; font-size: 1.5em; color: var(--pom); font-style: normal; }
 .footer-ornament { display: block; margin-bottom: 12px; color: var(--pom); opacity: .45; letter-spacing: 8px; font-size: .8em; font-style: normal; }
+
+/* Night in numbers strip */
+.numbers {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 14px 0 0;
+  background: rgba(196,154,60,0.25); border-radius: 16px; overflow: hidden; border: 1px solid rgba(196,154,60,0.25);
+}
+.numbers div { background: var(--warm-white); text-align: center; padding: 14px 8px; }
+.numbers b { display: block; font-family: 'Playfair Display', serif; font-size: 1.45em; color: var(--pom); font-weight: 600; line-height: 1.2; }
+.numbers span { font-size: .85em; color: var(--text-light); }
+@media (max-width: 600px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers b { font-size: 1.2em; } }
+
+/* Tabs */
+.tabs {
+  position: sticky; top: 60px; z-index: 50; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  margin: 18px 0 22px; padding: 6px; border-radius: 16px; background: rgba(251,245,238,0.94); backdrop-filter: blur(6px);
+  border: 1px solid rgba(196,154,60,0.22); box-shadow: 0 4px 18px rgba(42,14,20,0.06); scroll-margin-top: 70px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: 1 0 auto; text-align: center; padding: 10px 14px; border-radius: 11px; text-decoration: none; white-space: nowrap;
+  color: var(--text-medium); font-size: .95em; min-height: 44px; display: flex; align-items: center; justify-content: center;
+}
+.tabs a:hover { background: var(--rose-pale); }
+.tabs a.on { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; }
+.tabs a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 760px) { .tabs { top: 54px; } }
+.tab .section { margin-bottom: 22px; }
+.tab .detail-grid { margin-bottom: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .tab .detail-grid { grid-template-columns: 1fr; } .hero-eyebrow { letter-spacing: 3px; font-size: .8em; } }
+.hero h1 { font-size: 2.9em; }
+@media (max-width: 600px) { .hero h1 { font-size: 2.3em; } .tabs a { padding: 8px 10px; font-size: .88em; } .tabs { gap: 2px; padding: 4px; } }
+.tab[hidden] { display: none; }
+.host-line { font-size: .7em; font-family: 'Lora', serif; font-style: normal; margin-top: 6px; }
+.footer { padding-top: 16px; }
 </style>
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="nav-logo"><span class="fa">یلدا</span> Shab-e Yalda</a>
-    <ul class="nav-links">
-      <li><a href="#details">The Night</a></li>
-      <li><a href="#history">History</a></li>
-      <li><a href="#sofreh">The Sofreh</a></li>
-      <li><a href="#traditions">Traditions</a></li>
-      <li><a href="#hafez">Fal-e Hafez</a></li>
-      <li class="keep"><a href="#rsvp" class="cta">RSVP</a></li>
-    </ul>
+    <a href="#invite" class="nav-logo"><span class="fa">یلدا</span> Jay's First Yalda</a>
+    <a href="#invite" class="nav-rsvp btn primary" data-tab-link="invite">RSVP</a>
   </div>
 </nav>
 
-<div class="container" id="top">
+<div class="container">
 
 <!-- ═══ HERO ═══ -->
 <header class="hero">
   <div class="hero-pattern"></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="hero-text">
-  <div class="hero-content">
-    <div class="arch-frame">
-      <div class="hero-eyebrow">A Yalda Soirée</div>
-      <div class="hero-farsi fa" lang="fa">شب یلدا</div>
-      <h1>Shab-e Yalda<em>The Longest Night</em></h1>
-      <div class="hero-date" data-fill="dateLine"></div>
-      <div class="hero-sub">An evening of lounging on cushions, pomegranates, poetry and candlelight</div>
-      <div class="hero-ornament">
-        <span class="line"></span>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12.5 7.5L20 10L12.5 12.5L10 20L7.5 12.5L0 10L7.5 7.5L10 0Z" fill="currentColor"/></svg>
-        <span class="line"></span>
-      </div>
-      <div class="hero-actions">
-        <a href="#rsvp" class="btn primary">RSVP</a>
-        <a href="#" class="btn ghost" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a>
+    <div class="hero-content">
+      <div class="arch-frame">
+        <div class="hero-eyebrow" data-fill="hostsEyebrow"></div>
+        <div class="hero-farsi fa" lang="fa">شب یلدا</div>
+        <h1>Jay's First Yalda<em>The longest night of the year</em></h1>
+        <div class="hero-date" data-fill="dateLine"></div>
+        <div class="hero-sub">Friends welcome. Bring someone.</div>
       </div>
     </div>
-  </div>
-  <div class="hero-foot"><div class="countdown" id="countdown" aria-live="polite"></div></div>
+    <div class="hero-foot">
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
   </div>
   <div class="hero-art"><img src="yalda-art.jpg" alt="Watermelon, an open pomegranate, a book of poetry and two red candles on burgundy velvet" width="1122" height="1402"></div>
 </header>
 
-<!-- ═══ THE NIGHT ═══ -->
-<section class="section" id="details">
-  <h2><span class="fa" lang="fa">بفرمایید</span>Join Us for a Soirée</h2>
-  <p class="section-subtitle">Not a dinner party. A long, slow night on the floor cushions with good people, a sofreh full of red fruit, tea that keeps coming, and Hafez passed hand to hand.</p>
+<!-- ═══ NIGHT IN NUMBERS ═══ -->
+<div class="numbers" aria-label="The longest night in numbers">
+  <div><b>14h 07m</b><span>of darkness</span></div>
+  <div><b>4:48 pm</b><span>sunset</span></div>
+  <div><b>6:55 am</b><span>sunrise</span></div>
+  <div><b>40</b><span>days of winter begin</span></div>
+</div>
 
-  <div class="detail-grid">
-    <div class="detail">
-      <div class="d-label">When</div>
-      <div class="d-main" data-fill="dateShort"></div>
-      <div class="d-note" data-fill="timeLine"></div>
-    </div>
-    <div class="detail">
-      <div class="d-label">Where</div>
-      <div class="d-main" data-fill="place"></div>
-      <div class="d-note" data-fill="placeNote"></div>
-    </div>
-    <div class="detail">
-      <div class="d-label">Wear</div>
-      <div class="d-main" data-fill="dress"></div>
-      <div class="d-note" data-fill="dressNote"></div>
-    </div>
-    <div class="detail">
-      <div class="d-label">Bring</div>
-      <div class="d-main" data-fill="bring"></div>
-      <div class="d-note" data-fill="bringNote"></div>
-    </div>
-  </div>
+<!-- ═══ TABS ═══ -->
+<div class="tabs" role="tablist">
+  <a href="#invite" role="tab" data-tab-link="invite">RSVP</a>
+  <a href="#night" role="tab" data-tab-link="night">The Night</a>
+  <a href="#history" role="tab" data-tab-link="history">History</a>
+  <a href="#sofreh" role="tab" data-tab-link="sofreh">Sofreh</a>
+  <a href="#hafez" role="tab" data-tab-link="hafez">Hafez</a>
+</div>
 
-  <h3>How the Night Unfolds</h3>
-  <ol class="timeline" id="timeline"></ol>
+<!-- ═══ TAB: RSVP ═══ -->
+<section class="tab" id="tab-invite" role="tabpanel">
+  <div class="section">
+    <h2>RSVP</h2>
+    <p class="section-subtitle" data-fill="rsvpBy"></p>
 
-  <div class="tip"><strong>Soirée style:</strong> we'll be lounging Persian style, on cushions and rugs around a low sofreh. Shoes come off at the door, so wear socks you like. Chairs are there for anyone who wants one.</div>
-  <div class="tip"><strong>First Yalda?</strong> You don't need to know anything to come. Just show up hungry and ready to stay a while.</div>
-</section>
-
-<!-- ═══ BY THE NUMBERS ═══ -->
-<section class="section">
-  <h2>The Longest Night, in Numbers</h2>
-  <p class="section-subtitle">Los Angeles, December 21–22, 2026</p>
-  <div class="fact-grid">
-    <div class="fact"><div class="fact-num">14h 07m</div><div class="fact-label">of darkness</div></div>
-    <div class="fact"><div class="fact-num">4:48 pm</div><div class="fact-label">sunset</div></div>
-    <div class="fact"><div class="fact-num">6:55 am</div><div class="fact-label">sunrise, Dec 22</div></div>
-    <div class="fact"><div class="fact-num">40</div><div class="fact-label">days of Chelleh begin</div></div>
-  </div>
-  <div class="tip"><strong>The good news:</strong> starting Tuesday, every day gets a little longer. That's what we're celebrating.</div>
-</section>
-
-<div class="divider"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M8 3l3-3 3 3-1 2h-4z" fill="#6E0F22"/><circle cx="11" cy="15" r="10" fill="#9E1B32" opacity=".75"/><circle cx="8" cy="14" r="1.6" fill="#F0C4C6"/><circle cx="13" cy="12" r="1.6" fill="#F0C4C6"/><circle cx="12" cy="18" r="1.6" fill="#F0C4C6"/></svg></div>
-
-<!-- ═══ HISTORY ═══ -->
-<section class="section" id="history">
-  <h2><span class="fa" lang="fa">تاریخچه</span>A Short History of Yalda</h2>
-  <p class="section-subtitle">One of the oldest celebrations still kept today.</p>
-
-  <h3>The night darkness peaks</h3>
-  <p class="body">Shab-e Yalda (also called <em>Shab-e Chelleh</em>) falls on the winter solstice, the longest night of the year. In ancient Persia this was the night darkness reached its height. People believed evil was strongest in the dark, so families gathered and stayed awake together, keeping fires and lamps burning until dawn.</p>
-
-  <h3>The birth of the sun</h3>
-  <p class="body">From the next morning the days begin to lengthen, so the night came to stand for light winning out over darkness. In Zoroastrian and older Mithraic belief it was linked to the birth of Mithra, a god of light and the sun. The word <em>Yalda</em> comes from Syriac and means "birth." It reached Persian through Syriac-speaking Christians, who used it for the Nativity.</p>
-
-  <h3>Chelleh: the first of forty</h3>
-  <p class="body"><em>Chelleh</em> means "forty." Yalda opens the <em>Chelleh-ye Bozorg</em>, the "great forty," the coldest forty days of winter. Families ate summer fruit saved for the occasion, like watermelon and pomegranate, to carry the warmth of summer into the cold months.</p>
-
-  <h3>Yalda today</h3>
-  <p class="body">The tradition has lasted through dynasties, religions and migrations. Today Iranians and Persian-speaking communities around the world keep it, from Tehran to Kabul, Dushanbe and Los Angeles. In 2022 UNESCO added Yalda/Chelleh to its list of the Intangible Cultural Heritage of Humanity, nominated jointly by Iran and Afghanistan. However it's kept, the heart of it is the same: be with the people you love, share food and poetry, and wait for the light together.</p>
-
-  <div class="history-quote">
-    <span class="fa" lang="fa">صبح امید که شد معتکف پردهٔ غیب<br>گو برون آی که کار شب تار آخر شد</span>
-    <div class="en">"The dawn of hope has hidden behind the veil.<br>Tell it to come out: the work of the dark night is done."</div>
-    <div class="src">Hafez</div>
-  </div>
-</section>
-
-<!-- ═══ SOFREH ═══ -->
-<section class="section" id="sofreh">
-  <h2><span class="fa" lang="fa">سفره</span>Sofreh Style</h2>
-  <p class="section-subtitle">How Persians have gathered to eat for centuries: low, close and generous.</p>
-
-  <p class="body">A <em>sofreh</em> (also written <em>sofra</em>) is the cloth spread out for a meal. In Persian homes it often goes right on the carpet, and everyone sits around it on the floor, leaning back on firm cushions called <em>poshti</em>. The cloth itself can be simple cotton, or for special nights a <em>termeh</em>: hand-woven silk and wool in deep reds and golds, often with the paisley <em>boteh</em> pattern.</p>
-  <p class="body">There's no head of the table and no fixed seats. Dishes go down the middle, everyone reaches, and plates keep getting filled whether you asked or not. That's why a sofreh feels so relaxed: you stretch out, talk across the cloth and stay as long as you like. On Yalda the whole night happens around it.</p>
-
-  <div class="sofreh-grid">
-    <div class="sofreh-item"><div class="s-name">Anar <span class="fa" lang="fa">انار</span></div><div class="s-what">Pomegranates, whole and as glistening bowls of seeds with golpar and salt.</div></div>
-    <div class="sofreh-item"><div class="s-name">Hendevaneh <span class="fa" lang="fa">هندوانه</span></div><div class="s-what">Watermelon, the red heart of summer saved for winter.</div></div>
-    <div class="sofreh-item"><div class="s-name">Khormaloo <span class="fa" lang="fa">خرمالو</span></div><div class="s-what">Persimmons, soft and sweet, at their best in December.</div></div>
-    <div class="sofreh-item"><div class="s-name">Ajil-e Shab-e Yalda <span class="fa" lang="fa">آجیل</span></div><div class="s-what">The Yalda mix: pistachios, almonds, hazelnuts, roasted chickpeas, raisins, dried figs and mulberries.</div></div>
-    <div class="sofreh-item"><div class="s-name">Chai &amp; nabat <span class="fa" lang="fa">چای و نبات</span></div><div class="s-what">Brewed black tea from the samovar, with saffron rock-candy sticks to stir in.</div></div>
-    <div class="sofreh-item"><div class="s-name">Shirini <span class="fa" lang="fa">شیرینی</span></div><div class="s-what">Persian pastries: baklava, rosewater cookies, saffron sweets.</div></div>
-    <div class="sofreh-item"><div class="s-name">Winter fruit <span class="fa" lang="fa">میوه</span></div><div class="s-what">Oranges, tangerines and limoo shirin (sweet lemons) piled high.</div></div>
-    <div class="sofreh-item"><div class="s-name">Candles &amp; the Divan</div><div class="s-what">Candlelight down the middle, and a copy of Hafez within reach.</div></div>
-  </div>
-
-  <h3>Sofreh etiquette, the short version</h3>
-  <ul class="etiquette">
-    <li><b>Shoes off.</b> The sofreh is on the rug, and the rug is where people sit.</li>
-    <li><b>Don't step over the cloth.</b> Walk around it, even if it's the long way.</li>
-    <li><b>Expect taarof.</b> You'll be offered seconds, then thirds. Saying no once is polite. Saying no three times means no.</li>
-    <li><b>Your tea glass will be refilled.</b> Leave a little in the glass, or turn it over, when you're done.</li>
-    <li><b>Lean back.</b> Lounging isn't rude here. It's the point.</li>
-  </ul>
-</section>
-
-<!-- ═══ TRADITIONS ═══ -->
-<section class="section" id="traditions">
-  <h2><span class="fa" lang="fa">سفرهٔ یلدا</span>On the Yalda Table</h2>
-  <p class="section-subtitle">What you'll find on the table, and why it's there.</p>
-  <div class="trad-grid">
-    <div class="trad"><svg class="icon" width="30" height="34" viewBox="0 0 22 26" aria-hidden="true"><path d="M8 3l3-3 3 3-1 2h-4z" fill="#6E0F22"/><circle cx="11" cy="15" r="10" fill="#9E1B32"/><circle cx="8" cy="14" r="1.6" fill="#F0C4C6"/><circle cx="13" cy="12" r="1.6" fill="#F0C4C6"/><circle cx="12" cy="18" r="1.6" fill="#F0C4C6"/><circle cx="7.5" cy="19" r="1.4" fill="#F0C4C6"/></svg><div class="name">Pomegranate<span class="fa" lang="fa">انار</span></div><p>Its red is the glow of dawn and the color of life. Its hundreds of seeds stand for fertility and abundance. Seeds go on everything, often with a sprinkle of golpar (angelica).</p></div>
-    <div class="trad"><span class="icon">🍉</span><div class="name">Watermelon<span class="fa" lang="fa">هندوانه</span></div><p>A piece of summer saved for the middle of winter. Tradition says eating it on Yalda keeps you warm and healthy through the cold forty days ahead.</p></div>
-    <div class="trad"><span class="icon">📖</span><div class="name">Fal-e Hafez<span class="fa" lang="fa">فال حافظ</span></div><p>Make a wish, open the Divan of Hafez to a random page, and read the poem aloud. Whatever it says is your fortune for the year. You can try it below.</p></div>
-    <div class="trad"><span class="icon">🥜</span><div class="name">Ajil<span class="fa" lang="fa">آجیل</span></div><p>Nuts, roasted seeds and dried fruit like pistachios, almonds, figs and mulberries. Something to snack on all night while the stories go on.</p></div>
-    <div class="trad"><span class="icon">🕯️</span><div class="name">Candles &amp; Korsi<span class="fa" lang="fa">کرسی</span></div><p>Lights stay burning all night against the dark. Traditionally families sat around the korsi, a low table over a heater covered in thick blankets.</p></div>
-    <div class="trad"><span class="icon">📜</span><div class="name">Stories &amp; Shahnameh<span class="fa" lang="fa">شاهنامه</span></div><p>Elders tell stories and recite Ferdowsi's Book of Kings, the epics of Rostam and Sohrab, until everyone is too sleepy or too full to go on.</p></div>
-  </div>
-</section>
-
-<!-- ═══ FAL-E HAFEZ ═══ -->
-<section class="night-band" id="hafez">
-  <h2><span class="fa" lang="fa">فال حافظ</span>Take a Fal Before You Come</h2>
-  <p class="lead">Close your eyes, make a wish, then tap the button. Hafez will answer.</p>
-  <div class="fal-card" id="falCard">
-    <div class="en">Your verse will appear here.</div>
-  </div>
-  <button class="btn gold" id="falBtn" type="button">Open the Divan</button>
-  <p class="fal-hint">At the party we'll do it the real way, with the book.</p>
-</section>
-
-<!-- ═══ RSVP ═══ -->
-<section class="section" id="rsvp">
-  <h2><span class="fa" lang="fa">خوش آمدید</span>RSVP</h2>
-  <p class="section-subtitle" data-fill="rsvpBy"></p>
-
-  <form class="rsvp-form" id="rsvpForm" novalidate>
-    <div class="field">
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
-    </div>
-
-    <fieldset class="field">
-      <legend>Will you be there?</legend>
-      <div class="choice-row">
-        <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Yes<small>wouldn't miss it</small></span></label>
-        <label class="choice"><input type="radio" name="attending" value="maybe"><span>Maybe<small>will try</small></span></label>
-        <label class="choice"><input type="radio" name="attending" value="no"><span>Can't<small>with you in spirit</small></span></label>
-      </div>
-    </fieldset>
-
-    <div class="when-yes" id="whenYes">
+    <form class="rsvp-form" id="rsvpForm" novalidate>
       <div class="field">
-        <label>Bringing anyone? <span class="hint">(your +1s)</span></label>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
+      </div>
+
+      <fieldset class="field">
+        <legend>Can you make it?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="attending" value="maybe"><span>Maybe</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no"><span>Can't</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field when-yes" id="whenYes">
+        <label>Bringing friends? <span class="hint">(+1s are welcome)</span></label>
         <div class="stepper">
           <button type="button" id="minus" aria-label="One fewer guest">−</button>
           <output id="plusCount" aria-live="polite">0</output>
@@ -573,52 +483,121 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
         </div>
         <div class="guest-names" id="guestNames"></div>
       </div>
+
+      <div class="field">
+        <label for="contact">Phone or email</label>
+        <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
+      </div>
+
+      <div class="field when-yes" id="bringField">
+        <label for="dish">What will you share? <span class="hint">(optional: a poem, a story, a song, anything that means something to you)</span></label>
+        <input type="text" id="dish" name="dish" maxlength="160">
+      </div>
+
+      <div class="field">
+        <label for="note">Note <span class="hint">(optional)</span></label>
+        <textarea id="note" name="note" maxlength="600"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button></div>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <span class="fa" lang="fa">یلدا مبارک</span>
+      <div class="big" id="thanksTitle"></div>
+      <p id="thanksBody"></p>
+      <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
     </div>
+  </div>
 
-    <div class="field">
-      <label for="contact">Phone or email <span class="hint">(so we can send you the address and any updates)</span></label>
-      <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
-    </div>
-
-    <div class="field when-yes" id="bringField">
-      <label for="dish">Bringing something for the sofreh? <span class="hint">(optional: ajil, a dessert, a favorite poem…)</span></label>
-      <input type="text" id="dish" name="dish" maxlength="120">
-    </div>
-
-    <div class="field">
-      <label for="note">A note for the hosts <span class="hint">(optional)</span></label>
-      <textarea id="note" name="note" maxlength="600"></textarea>
-    </div>
-
-    <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-    <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button></div>
-    <div class="form-msg" id="formMsg" role="status"></div>
-  </form>
-
-  <div class="thanks" id="thanks" hidden>
-    <span class="fa" lang="fa">یلدا مبارک</span>
-    <div class="big" id="thanksTitle">Merci! We've got you down.</div>
-    <p id="thanksBody"></p>
-    <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add it to your calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
+  <div class="detail-grid">
+    <div class="detail"><div class="d-label">When</div><div class="d-main" data-fill="dateShort"></div><div class="d-note" data-fill="timeLine"></div></div>
+    <div class="detail"><div class="d-label">Where</div><div class="d-main" data-fill="address"></div><div class="d-note"><a href="#" data-fill="mapLink" target="_blank" rel="noopener">Open in Maps</a></div></div>
+    <div class="detail"><div class="d-label">Bring</div><div class="d-main">Something to share</div><div class="d-note">A poem, a story, a song, a memory. Anything that means something to you. We'll go around and share them through the night.</div></div>
+    <div class="detail"><div class="d-label">Wear</div><div class="d-main">Something comfortable</div><div class="d-note">Red if you have it. We'll be on cushions on the floor, so dress for lounging.</div></div>
   </div>
 </section>
 
-<!-- ═══ FAQ ═══ -->
-<section class="section">
-  <h2>Good to Know</h2>
-  <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Eat, talk, listen to poetry, and stay as late as you like. There's no ceremony to follow. If you want to join in, read a verse when the Hafez comes around.</p></details>
-  <details><summary>Do I need to stay up until sunrise?</summary><p>Not at all. Traditionally families stayed up past midnight, and some went all the way to dawn. Come and go whenever suits you.</p></details>
-  <details><summary>Will I really be sitting on the floor?</summary><p>If you want to. There will be plenty of cushions and poshti to lean on, plus chairs and the sofa for anyone who prefers them.</p></details>
-  <details><summary>Can I bring my kids?</summary><p>Yes. Yalda has always been a night for the whole family. Just count them in your +1s.</p></details>
-  <details><summary>What should I say?</summary><p><span class="fa" lang="fa">یلدا مبارک</span> <em>Yalda mobarak</em>, "happy Yalda." That's all you need.</p></details>
+<!-- ═══ TAB: THE NIGHT ═══ -->
+<section class="tab" id="tab-night" role="tabpanel" hidden>
+  <div class="section">
+    <h2>The Night</h2>
+    <p class="body">This is my first Yalda. We're keeping it simple: friends, food, red fruit, and nowhere to be until morning. We'll be on cushions around a sofreh, eating and taking turns sharing what people brought. Come early or late and stay as long as you like.</p>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+  <div class="section">
+    <h2>Good to Know</h2>
+    <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Eat, talk, listen. If you brought something to share, you'll get a turn. If you didn't, that's fine too.</p></details>
+    <details><summary>Can I bring friends?</summary><p>Yes, please. Just add them to your RSVP so we have enough food and cushions.</p></details>
+    <details><summary>Do I need to stay until sunrise?</summary><p>No. Some people traditionally stay up all night. Leave whenever you want.</p></details>
+    <details><summary>Will I be sitting on the floor?</summary><p>If you want to. There will be cushions and pillows on the floor, plus chairs and the couch.</p></details>
+    <details><summary>What do I say when I walk in?</summary><p><span class="fa" lang="fa">یلدا مبارک</span> <em>Yalda mobarak</em>, "happy Yalda."</p></details>
+  </div>
+</section>
+
+<!-- ═══ TAB: HISTORY ═══ -->
+<section class="tab" id="tab-history" role="tabpanel" hidden>
+  <div class="section">
+    <h2>A Short History of Yalda</h2>
+
+    <h3>The longest night</h3>
+    <p class="body">Shab-e Yalda, also called Shab-e Chelleh, is celebrated on the winter solstice, the longest night of the year. In ancient Persia the dark was linked with evil, so families gathered and stayed up together through the night, keeping fires and lamps lit until morning.</p>
+
+    <h3>The return of the light</h3>
+    <p class="body">After the solstice the days start getting longer, so the night became a celebration of light coming back. It's connected to Zoroastrian tradition and to Mithra, an ancient god of light and the sun. "Yalda" is a Syriac word meaning "birth," which came into Persian through Syriac-speaking Christians.</p>
+
+    <h3>Chelleh</h3>
+    <p class="body"><em>Chelleh</em> means "forty." Yalda begins the forty coldest days of winter. Families saved summer fruit like watermelon and pomegranate for this night, to carry some warmth into the cold months.</p>
+
+    <h3>Today</h3>
+    <p class="body">Iranians, Afghans, Tajiks and Persian-speaking families around the world still celebrate it, including a lot of people here in Los Angeles. In 2022 UNESCO added Yalda/Chelleh to its list of Intangible Cultural Heritage, nominated jointly by Iran and Afghanistan.</p>
+
+    <div class="history-quote">
+      <span class="fa" lang="fa">صبح امید که شد معتکف پردهٔ غیب<br>گو برون آی که کار شب تار آخر شد</span>
+      <div class="en">"The dawn of hope has hidden behind the veil.<br>Tell it to come out: the work of the dark night is done."</div>
+      <div class="src">Hafez</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: SOFREH ═══ -->
+<section class="tab" id="tab-sofreh" role="tabpanel" hidden>
+  <div class="section">
+    <h2><span class="fa" lang="fa">سفره</span>The Sofreh</h2>
+    <p class="body">A <em>sofreh</em> (also spelled <em>sofra</em>) is the cloth laid out for a meal. In a lot of Persian homes it goes right on the carpet, and everyone sits around it on the floor, leaning back on firm cushions called <em>poshti</em>. For special nights it might be a <em>termeh</em>, a woven cloth in deep reds and golds.</p>
+    <p class="body">There's no head of the table and no assigned seats. Everything goes in the middle and people help themselves. On Yalda the whole night happens around it.</p>
+
+    <h3>What's on a Yalda sofreh</h3>
+    <div class="sofreh-grid">
+      <div class="sofreh-item"><div class="s-name">Pomegranate <span class="fa" lang="fa">انار</span></div><div class="s-what">The symbol of the night. Its red stands for dawn and life. Served as bowls of seeds, sometimes with golpar and salt.</div></div>
+      <div class="sofreh-item"><div class="s-name">Watermelon <span class="fa" lang="fa">هندوانه</span></div><div class="s-what">Saved from summer. Eating it on Yalda is said to keep you healthy through winter.</div></div>
+      <div class="sofreh-item"><div class="s-name">Persimmons <span class="fa" lang="fa">خرمالو</span></div><div class="s-what">In season in December, soft and sweet.</div></div>
+      <div class="sofreh-item"><div class="s-name">Ajil <span class="fa" lang="fa">آجیل</span></div><div class="s-what">Nuts and dried fruit: pistachios, almonds, roasted chickpeas, raisins, figs, mulberries.</div></div>
+      <div class="sofreh-item"><div class="s-name">Tea <span class="fa" lang="fa">چای</span></div><div class="s-what">Black tea all night, with nabat, saffron rock candy.</div></div>
+      <div class="sofreh-item"><div class="s-name">Sweets <span class="fa" lang="fa">شیرینی</span></div><div class="s-what">Persian pastries, baklava, rosewater cookies.</div></div>
+      <div class="sofreh-item"><div class="s-name">Winter fruit <span class="fa" lang="fa">میوه</span></div><div class="s-what">Oranges, tangerines, and limoo shirin (sweet lemons).</div></div>
+      <div class="sofreh-item"><div class="s-name">Candles and Hafez</div><div class="s-what">Candles for light through the night, and a copy of the Divan of Hafez.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: FAL-E HAFEZ ═══ -->
+<section class="tab" id="tab-hafez" role="tabpanel" hidden>
+  <div class="night-band">
+    <h2><span class="fa" lang="fa">فال حافظ</span>Fal-e Hafez</h2>
+    <p class="lead">On Yalda, people make a wish, open the poems of Hafez to a random page, and read what comes up as their fortune. Make a wish and try it.</p>
+    <div class="fal-card" id="falCard"><div class="en">Your verse will show up here.</div></div>
+    <button class="btn gold" id="falBtn" type="button">Open the Divan</button>
+    <p class="fal-hint">We'll do it with the real book on the night.</p>
+  </div>
 </section>
 
 <footer class="footer">
-  <span class="footer-ornament">&diams; &diams; &diams;</span>
   <span class="fa" lang="fa">یلدا مبارک</span>
-  May your night be long and your year be bright.
-  <div data-fill="hostLine" style="font-size:.7em;font-family:'Lora',serif;font-style:normal;margin-top:10px;"></div>
+  <div data-fill="hostLine" class="host-line"></div>
 </footer>
 
 </div>
@@ -630,84 +609,75 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 const EVENT = {
   hosts: "Jay & Raye",
   start: "2026-12-21T19:00:00-08:00",   // Monday, Dec 21, 7:00 pm Pacific
-  end:   "2026-12-22T00:00:00-08:00",
+  end:   "2026-12-22T01:00:00-08:00",
   timeLine: "7:00 pm until late",
-  place: "Our home, Los Angeles",
-  placeNote: "We'll text or email the address once you RSVP.",
-  dress: "Lounge-chic, in red",
-  dressNote: "Velvet, silk, cashmere, anything cozy you'd still want in photos. Pomegranate, garnet or burgundy if you have it. Shoes come off at the door.",
-  bring: "Just yourself",
-  bringNote: "If you'd like, bring a dessert, some ajil, or a poem to read.",
-  rsvpBy: "Kindly reply by Saturday, December 19",
+  address: "ADDRESS GOES HERE, Los Angeles, CA",
+  rsvpBy: "Please reply by Saturday, December 19",
   schedule: [
-    ["7:00", "Arrive & sink in", "Shoes off, chai poured, ajil out. Find a cushion and get comfortable."],
-    ["8:00", "The sofreh fills up", "Persian dishes to graze on, all night, no seating chart."],
-    ["9:30", "Red fruit", "Pomegranate seeds and watermelon come out, the heart of Yalda."],
-    ["10:00", "Fal-e Hafez", "The Divan goes around the room. Make a wish and read your verse."],
-    ["Late", "Lounging until the light", "Candlelight, music and stories for whoever's still awake."]
+    ["7:00", "Come in, get comfortable", "Tea, ajil, candles. Shoes off, find a cushion."],
+    ["8:00", "Eat", "Persian food on the sofreh. Help yourself all night."],
+    ["9:00", "Pomegranate and watermelon", "The red fruit comes out."],
+    ["9:30", "Go around the room", "Everyone shares what they brought: a poem, a story, a song."],
+    ["10:30", "Fal-e Hafez", "Make a wish, open the book, read your verse."],
+    ["Late", "Stay as long as you want", ""]
   ]
 };
 
 /* RSVP storage: Supabase table "yalda_rsvps" (insert-only for the public).
    Leave url empty to run the page as a design preview. */
-const RSVP_BACKEND = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
-};
+const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
 
 /* ═══════════════════════════════════════════════════════════ */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const start = new Date(EVENT.start), end = new Date(EVENT.end);
-  const tz = "America/Los_Angeles";
-  const fmt = (o) => new Intl.DateTimeFormat("en-US", { timeZone: tz, ...o }).format(start);
-
-  const gcal = (() => {
-    const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const p = new URLSearchParams({
-      action: "TEMPLATE",
-      text: "Shab-e Yalda Soirée",
-      dates: z(start) + "/" + z(end),
-      details: "A Yalda soirée with " + EVENT.hosts + ": lounging, pomegranates, poetry and candlelight. Lounge-chic in red. " + location.href.split("#")[0],
-      location: EVENT.place
-    });
-    return "https://calendar.google.com/calendar/render?" + p.toString();
-  })();
-
+  const fmt = (o) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", ...o }).format(start);
+  const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const gcal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+    action: "TEMPLATE", text: "Jay's First Yalda", dates: z(start) + "/" + z(end),
+    details: "Yalda night with " + EVENT.hosts + ". Bring a poem, a story or a song to share. " + location.href.split("#")[0],
+    location: EVENT.address
+  });
   const fills = {
-    dateLine: fmt({ weekday: "long", month: "long", day: "numeric" }) + " · " + EVENT.timeLine.replace(" until late", ""),
+    hostsEyebrow: EVENT.hosts + " invite you to",
+    dateLine: fmt({ weekday: "long", month: "long", day: "numeric" }) + " · " + fmt({ hour: "numeric", minute: "2-digit" }).replace(":00", "").toLowerCase(),
     dateShort: fmt({ weekday: "long", month: "long", day: "numeric" }),
-    timeLine: EVENT.timeLine,
-    place: EVENT.place, placeNote: EVENT.placeNote,
-    dress: EVENT.dress, dressNote: EVENT.dressNote,
-    bring: EVENT.bring, bringNote: EVENT.bringNote,
-    rsvpBy: EVENT.rsvpBy,
-    hostLine: "With love, " + EVENT.hosts
+    timeLine: EVENT.timeLine, address: EVENT.address, rsvpBy: EVENT.rsvpBy,
+    hostLine: EVENT.hosts
   };
   document.querySelectorAll("[data-fill]").forEach((el) => {
     const k = el.dataset.fill;
-    if (k === "calLink") el.href = gcal; else el.textContent = fills[k] ?? "";
+    if (k === "calLink") el.href = gcal;
+    else if (k === "mapLink") el.href = "https://maps.google.com/?q=" + encodeURIComponent(EVENT.address);
+    else el.textContent = fills[k] ?? "";
   });
 
+  // Tabs (hash routing)
+  const TABS = ["invite", "night", "history", "sofreh", "hafez"];
+  function show() {
+    const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "invite";
+    TABS.forEach((t) => { $("#tab-" + t).hidden = t !== id; });
+    document.querySelectorAll(".tabs [data-tab-link]").forEach((a) => {
+      const on = a.dataset.tabLink === id;
+      a.classList.toggle("on", on); a.setAttribute("aria-selected", on);
+    });
+  }
+  addEventListener("hashchange", () => { show(); $(".tabs").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  show();
+
   // Timeline
-  const tl = $("#timeline");
-  EVENT.schedule.forEach(([t, what, why]) => {
-    const li = document.createElement("li");
-    li.innerHTML = '<div class="t"></div><div><div class="what"></div><div class="why"></div></div>';
-    li.querySelector(".t").textContent = t;
-    li.querySelector(".what").textContent = what;
-    li.querySelector(".why").textContent = why;
-    tl.appendChild(li);
+  $("#timeline").innerHTML = EVENT.schedule.map(() => '<li><div class="t"></div><div><div class="what"></div><div class="why"></div></div></li>').join("");
+  $("#timeline").querySelectorAll("li").forEach((li, i) => {
+    const [t, what, why] = EVENT.schedule[i];
+    li.querySelector(".t").textContent = t; li.querySelector(".what").textContent = what; li.querySelector(".why").textContent = why;
   });
 
   // Stars
   const stars = $(".stars");
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 50; i++) {
     const s = document.createElement("i");
-    s.style.left = Math.random() * 100 + "%";
-    s.style.top = Math.random() * 100 + "%";
+    s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
     s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
-    if (Math.random() < 0.15) { s.style.width = s.style.height = "3px"; }
     stars.appendChild(s);
   }
 
@@ -715,19 +685,13 @@ const RSVP_BACKEND = {
   const cd = $("#countdown");
   function tick() {
     const ms = start - Date.now();
-    if (ms <= 0) {
-      cd.className = "countdown done";
-      cd.textContent = Date.now() < end ? "Tonight is the night. Yalda mobarak!" : "Yalda mobarak. Thank you for a beautiful night.";
-      return;
-    }
+    if (ms <= 0) { cd.className = "countdown done"; cd.textContent = Date.now() < end ? "Tonight. Yalda mobarak!" : "Yalda mobarak. Thank you for coming."; return; }
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    cd.innerHTML = [[d, "days"], [h, "hours"], [m, "min"], [s, "sec"]]
-      .map(([n, l]) => "<div><b>" + String(n).padStart(2, "0") + "</b><span>" + l + "</span></div>").join("");
+    cd.innerHTML = [[d, "days"], [h, "hours"], [m, "min"], [s, "sec"]].map(([n, l]) => "<div><b>" + String(n).padStart(2, "0") + "</b><span>" + l + "</span></div>").join("");
     setTimeout(tick, 1000);
   }
   tick();
 
-  // Fal-e Hafez
   const FAL = [
     ["یوسف گم گشته باز آید به کنعان غم مخور<br>کلبهٔ احزان شود روزی گلستان غم مخور",
      "Lost Joseph will come home to Canaan. Do not grieve.<br>The house of sorrow will one day be a rose garden. Do not grieve.",
@@ -807,7 +771,7 @@ const RSVP_BACKEND = {
     };
     if (!row.name) { return fail("Please add your name.", form.name); }
     if (guestNames.some((n) => !n)) { return fail("Please add a name for each of your guests.", names.querySelector("input:placeholder-shown")); }
-    if (!row.contact) { return fail("Please add a phone number or email so we can send you the address.", form.contact); }
+    if (!row.contact) { return fail("Please add a phone number or email.", form.contact); }
 
     const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
     try {
@@ -830,7 +794,7 @@ const RSVP_BACKEND = {
       try { localStorage.setItem("yalda-rsvp", JSON.stringify(row)); } catch (_) {}
       showThanks(row, !configured);
     } catch (err) {
-      fail("Something went wrong sending your RSVP. Please try again, or text us instead.");
+      fail("Something went wrong. Please try again, or just text Jay.");
     } finally {
       btn.disabled = false; btn.textContent = "Send RSVP";
     }
@@ -843,19 +807,17 @@ const RSVP_BACKEND = {
 
   function showThanks(row, preview, scroll = true) {
     form.hidden = true; $("#thanks").hidden = false;
-    const first = row.name.split(" ")[0];
-    const n = 1 + row.plus_ones;
+    const first = row.name.split(" ")[0], n = 1 + row.plus_ones;
     if (row.attending === "no") {
       $("#thanksTitle").textContent = "We'll miss you, " + first + ".";
-      $("#thanksBody").textContent = "Thank you for letting us know. Light a candle wherever you are tonight.";
+      $("#thanksBody").textContent = "Thanks for letting us know.";
     } else {
-      $("#thanksTitle").textContent = (row.attending === "yes" ? "Merci, " : "Thanks, ") + first + "! " + (row.attending === "yes" ? "See you on the longest night." : "We hope you can make it.");
-      $("#thanksBody").textContent = "We have you down for " + n + (n === 1 ? " guest" : " guests") +
-        (row.plus_one_names.length ? " (you + " + row.plus_one_names.join(", ") + ")" : "") +
-        ". We'll send the address to " + row.contact + ".";
+      $("#thanksTitle").textContent = (row.attending === "yes" ? "See you Monday, " : "Hope you can make it, ") + first + ".";
+      $("#thanksBody").textContent = "Got you down for " + n + (n === 1 ? "" : " people") +
+        (row.plus_one_names.length ? ": you, " + row.plus_one_names.join(", ") : "") + ".";
     }
-    if (preview) $("#thanksBody").textContent += " (Preview mode: this RSVP was not saved.)";
-    if (scroll) $("#rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (preview) $("#thanksBody").textContent += " (Preview only, this wasn't saved.)";
+    if (scroll) $("#tab-invite").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   $("#editRsvp").addEventListener("click", (e) => {
