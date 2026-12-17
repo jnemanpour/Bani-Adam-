@@ -797,8 +797,8 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <div class="field">
-        <label for="contact">Phone or email</label>
-        <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
+        <label for="contact">Email <span class="hint">(so we can send you a calendar invite)</span></label>
+        <input type="email" id="contact" name="contact" autocomplete="email" inputmode="email" maxlength="120" required>
       </div>
 
 
@@ -1025,7 +1025,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
     };
     if (!row.name) { return fail("Please add your name.", form.name); }
     if (guestNames.some((n) => !n)) { return fail("Please add a name for each of your guests.", names.querySelector("input:placeholder-shown")); }
-    if (!row.contact) { return fail("Please add a phone number or email.", form.contact); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.contact)) { return fail("Please add a valid email address.", form.contact); }
 
     const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
     let sent = false;
@@ -1041,8 +1041,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
               Coming: { yes: "Yes", maybe: "Maybe", no: "Can't make it" }[row.attending],
               "Plus-ones": row.plus_ones,
               "Plus-one names": row.plus_one_names.join(", ") || "none",
-              Contact: row.contact,
-              Sharing: row.bringing || "",
+              email: row.contact,
               Note: row.note || ""
             })
           });
@@ -1070,7 +1069,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
       "Name: " + row.name,
       "Coming: " + coming,
       "Plus-ones: " + row.plus_ones + (row.plus_one_names.length ? " (" + row.plus_one_names.join(", ") + ")" : ""),
-      "Contact: " + row.contact,
+      "Email: " + row.contact,
       row.bringing ? "Sharing: " + row.bringing : "",
       row.note ? "Note: " + row.note : ""
     ].filter(Boolean).join("\n");
