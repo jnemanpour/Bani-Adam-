@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shab-e Yalda · The Longest Night</title>
+<meta name="description" content="Join us for Shab-e Yalda, the longest night of the year. Monday, December 21. Pomegranates, poetry and staying up until the light comes back.">
+<meta property="og:title" content="Shab-e Yalda · The Longest Night">
+<meta property="og:description" content="Monday, December 21 · Pomegranates, Hafez and good company until the light returns. Please RSVP.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160A0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%239E1B32'/%3E%3Cpath d='M26 14l6-8 6 8z' fill='%236E0F22'/%3E%3Ccircle cx='26' cy='34' r='3' fill='%23F3C9CF'/%3E%3Ccircle cx='36' cy='30' r='3' fill='%23F3C9CF'/%3E%3Ccircle cx='34' cy='42' r='3' fill='%23F3C9CF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════
+   Shab-e Yalda · styled after the Morocco site
+   ════════════════════════════════════════════════ */
+:root {
+  --pom: #9E1B32;
+  --pom-dark: #6E0F22;
+  --garnet: #B83A4B;
+  --rose: #D98A8F;
+  --rose-light: #F0C4C6;
+  --rose-pale: #FCF1F0;
+  --gold: #C49A3C;
+  --gold-rich: #A97A1E;
+  --gold-light: #E4C87A;
+  --candle: #F2B544;
+  --gold-pale: #FBF4E8;
+  --cream: #FBF5EE;
+  --warm-white: #FFFCF8;
+  --sand: #F2E6DA;
+  --rind: #2F5D3A;
+  --rind-light: #E7F0E8;
+  --text-dark: #2A0E14;
+  --text-medium: #5A2E36;
+  --text-light: #8C6A6F;
+  --midnight: #160A0E;
+  --night-grad: linear-gradient(170deg, #160A0E 0%, #22090F 40%, #331019 75%, #1A0A0E 100%);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--text-dark);
+  line-height: 1.7;
+  background: var(--cream);
+  position: relative;
+}
+/* Pomegranate-seed lattice in the background */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239E1B32' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z'/%3E%3Cpath d='M40 14 L66 40 L40 66 L14 40Z'/%3E%3C/g%3E%3Cg fill='%239E1B32'%3E%3Cellipse cx='40' cy='40' rx='3.5' ry='5'/%3E%3Cellipse cx='0' cy='0' rx='3.5' ry='5'/%3E%3Cellipse cx='80' cy='0' rx='3.5' ry='5'/%3E%3Cellipse cx='0' cy='80' rx='3.5' ry='5'/%3E%3Cellipse cx='80' cy='80' rx='3.5' ry='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+a { color: var(--pom); }
+.container { max-width: 920px; margin: 0 auto; padding: 24px; }
+.fa { font-family: 'Amiri', serif; direction: rtl; unicode-bidi: isolate; }
+
+/* ════════ NAV ════════ */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(22,10,14,0.96);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 18px rgba(22,10,14,0.3);
+  border-bottom: 1px solid rgba(228,200,122,0.22);
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto; padding: 0 22px; min-height: 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.12em; font-weight: 600;
+  color: var(--gold-light); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.nav-logo .fa { color: var(--rose); font-size: 1.15em; font-weight: 400; }
+.nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+.nav-links a {
+  display: block; padding: 9px 13px; color: #F2E6DA; text-decoration: none;
+  font-size: 0.9em; border-radius: 8px; transition: background .18s, color .18s; white-space: nowrap;
+}
+.nav-links a:hover { background: rgba(228,200,122,0.14); color: #fff; }
+.nav-links a.cta { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; margin-left: 6px; box-shadow: 0 2px 10px rgba(158,27,50,0.4); }
+.nav-links a.cta:hover { filter: brightness(1.12); }
+@media (max-width: 760px) {
+  .nav-links li:not(.keep) { display: none; }
+  .nav-inner { padding: 0 14px; min-height: 54px; }
+}
+
+/* ════════ HERO ════════ */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  border-radius: 24px; margin-bottom: 40px;
+  background: var(--night-grad);
+  box-shadow: 0 10px 44px rgba(22,10,14,0.35);
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 740px;
+}
+.hero-art { position: relative; min-height: 100%; }
+.hero-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+.hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; }
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 20% 25%, rgba(158,27,50,0.28) 0%, transparent 50%), radial-gradient(ellipse at 40% 85%, rgba(242,181,68,0.10) 0%, transparent 45%);
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.06; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E4C87A' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='55'/%3E%3Ccircle cx='60' cy='60' r='38'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Cpath d='M60 5 Q85 30 115 60 Q85 90 60 115 Q35 90 5 60 Q35 30 60 5Z'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+}
+.stars { position: absolute; inset: 0 40% 30% 0; pointer-events: none; }
+.stars i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #FFF3D6;
+  animation: twinkle 4s ease-in-out infinite; opacity: 0;
+}
+@keyframes twinkle { 0%,100% { opacity: 0; } 50% { opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .stars i { animation: none; opacity: .4; } }
+
+.hero-content { position: relative; z-index: 1; padding: 54px 30px 40px; text-align: center; }
+.arch-frame { max-width: 540px; margin: 0 auto; padding: 44px 30px 30px; position: relative; }
+.arch-frame::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 340px; height: 210px; border: 2px solid rgba(228,200,122,0.32); border-bottom: none;
+  border-radius: 170px 170px 0 0; pointer-events: none;
+}
+.arch-frame::after {
+  content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 316px; height: 198px; border: 1px solid rgba(228,200,122,0.16); border-bottom: none;
+  border-radius: 158px 158px 0 0; pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.92em; letter-spacing: 6px;
+  text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px;
+}
+.hero-farsi { font-size: 2.3em; color: var(--rose-light); line-height: 1.2; margin-bottom: 4px; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.hero h1 {
+  font-family: 'Playfair Display', serif; font-size: 3.3em; font-weight: 600; line-height: 1.1;
+  text-shadow: 0 2px 20px rgba(0,0,0,.55);
+}
+.hero h1 em { display: block; font-style: italic; color: var(--gold-light); font-size: 0.56em; font-weight: 400; margin-top: 8px; }
+.hero-date {
+  margin-top: 22px; font-family: 'Playfair Display', serif; font-size: 1.25em; font-style: italic; color: #fff;
+}
+.hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2em; color: var(--rose-light); font-style: italic; margin-top: 4px; }
+.hero-ornament { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold-light); opacity: .7; }
+.hero-ornament .line { width: 60px; height: 1px; background: var(--gold-light); }
+.hero-actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero-foot { position: relative; z-index: 1; padding: 0 24px 40px; display: flex; justify-content: center; }
+.countdown {
+  display: inline-flex; gap: 18px; padding: 12px 22px; border-radius: 16px;
+  background: rgba(22,10,14,0.62); backdrop-filter: blur(6px); border: 1px solid rgba(228,200,122,0.25);
+  font-family: 'Cormorant Garamond', serif; color: var(--gold-light); text-align: center;
+}
+.countdown b { display: block; font-family: 'Playfair Display', serif; font-size: 1.6em; color: #fff; font-weight: 600; line-height: 1.1; }
+.countdown span { font-size: .85em; letter-spacing: 2px; text-transform: uppercase; }
+.countdown.done { font-size: 1.2em; font-style: italic; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-art { min-height: 0; margin-top: -80px; }
+  .hero-art img { position: static; height: auto; aspect-ratio: 1122 / 900; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+  .stars { inset: 0 0 50% 0; }
+  .hero-foot { padding-bottom: 8px; }
+}
+@media (max-width: 600px) {
+  .container { padding: 14px; }
+  .hero { border-radius: 18px; }
+  .hero-content { padding: 36px 14px 24px; }
+  .hero h1 { font-size: 2.45em; }
+  .hero-farsi { font-size: 1.9em; }
+  .arch-frame { padding: 36px 8px 22px; }
+  .arch-frame::before { width: 270px; height: 170px; border-radius: 135px 135px 0 0; }
+  .arch-frame::after { width: 248px; height: 158px; border-radius: 124px 124px 0 0; }
+  .countdown { gap: 12px; padding: 10px 14px; }
+  .countdown b { font-size: 1.3em; }
+}
+
+/* ════════ BUTTONS ════════ */
+.btn {
+  display: inline-block; padding: 11px 26px; border-radius: 25px; text-decoration: none; border: 0; cursor: pointer;
+  font-family: 'Lora', serif; font-weight: 500; font-size: 0.92em; letter-spacing: .3px; transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+.btn.primary { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; }
+.btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-rich)); color: #fff; }
+.btn.ghost { background: rgba(255,255,255,0.08); color: var(--gold-light); border: 1px solid rgba(228,200,122,0.45); }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+
+/* ════════ DIVIDER ════════ */
+.divider { margin: 8px 0 36px; height: 30px; display: flex; align-items: center; justify-content: center; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+.divider svg { margin: 0 12px; flex-shrink: 0; }
+
+/* ════════ SECTIONS ════════ */
+.section {
+  background: var(--warm-white); border-radius: 20px; padding: 40px 38px; margin-bottom: 36px;
+  box-shadow: 0 4px 24px rgba(42,14,20,0.06); border: 1px solid rgba(196,154,60,0.14); position: relative;
+}
+.section::before, .section::after {
+  content: ''; position: absolute; top: 12px; width: 30px; height: 30px; opacity: .35; border-top: 2px solid var(--gold-light);
+}
+.section::before { left: 12px; border-left: 2px solid var(--gold-light); border-radius: 4px 0 0 0; }
+.section::after { right: 12px; border-right: 2px solid var(--gold-light); border-radius: 0 4px 0 0; }
+.section h2 {
+  font-family: 'Playfair Display', serif; color: var(--text-dark); font-size: 1.7em; font-weight: 600;
+  text-align: center; padding-bottom: 16px; margin-bottom: 6px;
+}
+.section h2::after {
+  content: ''; display: block; width: 80px; height: 3px; margin: 14px auto 0; border-radius: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+}
+.section h2 .fa { display: block; font-size: .62em; color: var(--garnet); font-weight: 400; margin-bottom: 2px; }
+.section h3 {
+  font-family: 'Playfair Display', serif; color: var(--pom); font-size: 1.12em; font-weight: 600; font-style: italic;
+  margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
+}
+.section h3::before { content: ''; width: 18px; height: 2px; background: var(--gold); flex-shrink: 0; }
+.section-subtitle { font-family: 'Cormorant Garamond', serif; color: var(--text-light); font-size: 1.15em; margin-bottom: 24px; text-align: center; font-style: italic; }
+.section p.body { color: var(--text-medium); margin-bottom: 14px; }
+@media (max-width: 600px) { .section { padding: 32px 20px; } .section h2 { font-size: 1.45em; } }
+
+.tip {
+  background: linear-gradient(135deg, var(--sand), var(--cream)); border-radius: 14px; padding: 18px 22px 18px 30px;
+  margin: 20px 0 0; font-size: 0.94em; color: var(--text-medium); border: 1px solid rgba(196,154,60,0.14); position: relative;
+}
+.tip::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, var(--rose), var(--pom)); }
+.tip strong { color: var(--pom); font-family: 'Playfair Display', serif; }
+
+/* Facts */
+.fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.fact { background: var(--warm-white); border: 1px solid rgba(196,154,60,0.18); border-radius: 14px; padding: 18px 14px; text-align: center; }
+.fact-num { font-family: 'Playfair Display', serif; font-size: 1.9em; font-weight: 600; color: var(--pom); line-height: 1.15; }
+.fact-label { font-family: 'Cormorant Garamond', serif; font-size: 1.05em; color: var(--text-light); font-style: italic; }
+
+/* Details cards */
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.detail {
+  background: linear-gradient(135deg, var(--rose-pale), var(--warm-white)); border: 1px solid rgba(158,27,50,0.1);
+  border-radius: 14px; padding: 20px 22px 20px 26px; position: relative;
+}
+.detail::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, var(--gold), var(--gold-rich)); }
+.detail .d-label { font-family: 'Cormorant Garamond', serif; text-transform: uppercase; letter-spacing: 3px; font-size: .85em; color: var(--gold-rich); }
+.detail .d-main { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.15em; color: var(--text-dark); }
+.detail .d-note { font-size: .9em; color: var(--text-medium); margin-top: 4px; }
+
+/* Timeline */
+.timeline { list-style: none; position: relative; margin-top: 8px; }
+.timeline::before { content: ''; position: absolute; left: 86px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--gold-light), var(--rose), var(--pom)); opacity: .5; }
+.timeline li { display: grid; grid-template-columns: 74px 1fr; gap: 30px; padding: 10px 0; position: relative; }
+.timeline li::after { content: ''; position: absolute; left: 81px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--pom); box-shadow: 0 0 0 4px var(--rose-pale); }
+.timeline .t { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold-rich); text-align: right; padding-top: 2px; }
+.timeline .what { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--text-dark); }
+.timeline .why { font-size: .92em; color: var(--text-medium); }
+
+/* History */
+.history-quote {
+  margin: 26px auto 6px; max-width: 560px; text-align: center; padding: 22px 20px;
+  border-top: 1px solid rgba(196,154,60,0.3); border-bottom: 1px solid rgba(196,154,60,0.3);
+}
+.history-quote .fa { font-size: 1.5em; color: var(--pom); line-height: 1.9; display: block; }
+.history-quote .en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15em; color: var(--text-medium); }
+.history-quote .src { font-size: .8em; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+
+/* Traditions */
+.trad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 6px; }
+.trad {
+  background: var(--warm-white); border: 1px solid rgba(196,154,60,0.18); border-radius: 16px; padding: 22px 20px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.trad:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(42,14,20,0.1); border-color: var(--gold); }
+.trad .icon { font-size: 1.8em; display: block; margin-bottom: 6px; }
+.trad .name { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.08em; color: var(--text-dark); }
+.trad .name .fa { color: var(--garnet); font-weight: 400; margin-left: 6px; font-size: 1.05em; }
+.trad p { font-size: .9em; color: var(--text-medium); margin-top: 4px; }
+
+/* Dark band (Fal-e Hafez) */
+.night-band {
+  position: relative; background: var(--night-grad); color: #fff; border-radius: 20px; padding: 44px 34px;
+  margin-bottom: 36px; text-align: center; overflow: hidden; box-shadow: 0 8px 40px rgba(22,10,14,0.3);
+}
+.night-band::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 30%, rgba(158,27,50,0.35) 0%, transparent 50%), radial-gradient(ellipse at 80% 75%, rgba(242,181,68,0.16) 0%, transparent 50%);
+}
+.night-band > * { position: relative; }
+.night-band h2 { font-family: 'Playfair Display', serif; font-size: 1.65em; font-weight: 600; }
+.night-band h2 .fa { display: block; font-size: .7em; color: var(--rose-light); font-weight: 400; }
+.night-band .lead { font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 1.2em; font-style: italic; margin: 8px auto 22px; max-width: 520px; }
+.fal-card {
+  max-width: 560px; margin: 0 auto 22px; min-height: 170px; padding: 26px 22px; border-radius: 16px;
+  border: 1px solid rgba(228,200,122,0.3); background: rgba(255,255,255,0.04);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+}
+.fal-card .fa { font-size: 1.45em; line-height: 2; color: var(--rose-light); }
+.fal-card .en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18em; color: #F6EBDD; }
+.fal-card .meaning { font-size: .88em; color: var(--gold-light); }
+.fal-card.reveal { animation: reveal .7s ease; }
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fal-hint { font-size: .8em; color: rgba(240,196,198,0.7); margin-top: 12px; }
+
+/* ════════ RSVP ════════ */
+.rsvp-form { display: grid; gap: 18px; max-width: 600px; margin: 0 auto; }
+.field label, .field legend { display: block; font-family: 'Playfair Display', serif; font-weight: 600; font-size: .98em; color: var(--text-dark); margin-bottom: 6px; }
+.field .hint { font-weight: 400; font-family: 'Lora', serif; font-size: .82em; color: var(--text-light); font-style: italic; }
+.field input[type=text], .field input[type=email], .field input[type=tel], .field textarea, .field select {
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(158,27,50,0.22); background: #fff;
+  font-family: 'Lora', serif; font-size: 1em; color: var(--text-dark); transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--pom); box-shadow: 0 0 0 3px rgba(158,27,50,0.12); }
+fieldset.field { border: 0; }
+.choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span {
+  display: block; text-align: center; padding: 12px 8px; border-radius: 12px; cursor: pointer; font-size: .94em;
+  border: 1px solid rgba(158,27,50,0.22); background: #fff; color: var(--text-medium); transition: all .18s;
+}
+.choice span small { display: block; font-size: .78em; color: var(--text-light); font-style: italic; }
+.choice input:checked + span { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; border-color: var(--pom); box-shadow: 0 4px 14px rgba(158,27,50,0.3); }
+.choice input:checked + span small { color: var(--rose-light); }
+.choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid rgba(158,27,50,0.22); border-radius: 12px; overflow: hidden; background: #fff; }
+.stepper button { width: 46px; height: 46px; border: 0; background: var(--rose-pale); color: var(--pom); font-size: 1.3em; cursor: pointer; }
+.stepper button:hover { background: var(--rose-light); }
+.stepper output { min-width: 54px; text-align: center; font-family: 'Playfair Display', serif; font-size: 1.25em; font-weight: 600; }
+.guest-names { display: grid; gap: 10px; margin-top: 12px; }
+.guest-names input { animation: reveal .3s ease; }
+.when-yes[hidden] { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-actions { text-align: center; margin-top: 4px; }
+.form-msg { text-align: center; font-size: .92em; min-height: 1.4em; }
+.form-msg.err { color: #A8202F; }
+.thanks { text-align: center; padding: 10px 0; }
+.thanks .big { font-family: 'Playfair Display', serif; font-size: 1.5em; color: var(--pom); }
+.thanks .fa { font-size: 1.6em; color: var(--garnet); display: block; }
+.thanks p { color: var(--text-medium); margin-top: 8px; }
+
+/* FAQ */
+details { border-bottom: 1px solid rgba(196,154,60,0.18); padding: 14px 4px; }
+details:last-child { border-bottom: 0; }
+summary { cursor: pointer; font-family: 'Playfair Display', serif; font-weight: 600; color: var(--text-dark); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--gold-rich); font-size: 1.3em; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
+
+/* Footer */
+.footer { text-align: center; padding: 30px 20px 40px; color: var(--text-light); font-family: 'Cormorant Garamond', serif; font-size: 1.3em; font-style: italic; }
+.footer .fa { display: block; font-size: 1.5em; color: var(--pom); font-style: normal; }
+.footer-ornament { display: block; margin-bottom: 12px; color: var(--pom); opacity: .45; letter-spacing: 8px; font-size: .8em; font-style: normal; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo"><span class="fa">یلدا</span> Shab-e Yalda</a>
+    <ul class="nav-links">
+      <li><a href="#details">The Night</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#traditions">Traditions</a></li>
+      <li><a href="#hafez">Fal-e Hafez</a></li>
+      <li class="keep"><a href="#rsvp" class="cta">RSVP</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container" id="top">
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-pattern"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero-text">
+  <div class="hero-content">
+    <div class="arch-frame">
+      <div class="hero-eyebrow">You're invited to</div>
+      <div class="hero-farsi fa" lang="fa">شب یلدا</div>
+      <h1>Shab-e Yalda<em>The Longest Night</em></h1>
+      <div class="hero-date" data-fill="dateLine"></div>
+      <div class="hero-sub">Pomegranates · Poetry · Candlelight · Staying up for the sun</div>
+      <div class="hero-ornament">
+        <span class="line"></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12.5 7.5L20 10L12.5 12.5L10 20L7.5 12.5L0 10L7.5 7.5L10 0Z" fill="currentColor"/></svg>
+        <span class="line"></span>
+      </div>
+      <div class="hero-actions">
+        <a href="#rsvp" class="btn primary">RSVP</a>
+        <a href="#" class="btn ghost" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot"><div class="countdown" id="countdown" aria-live="polite"></div></div>
+  </div>
+  <div class="hero-art"><img src="yalda-art.jpg" alt="Watermelon, an open pomegranate, a book of poetry and two red candles on burgundy velvet" width="1122" height="1402"></div>
+</header>
+
+<!-- ═══ THE NIGHT ═══ -->
+<section class="section" id="details">
+  <h2><span class="fa" lang="fa">بفرمایید</span>Join Us for the Night</h2>
+  <p class="section-subtitle">On the longest night of the year we'll gather, eat, read Hafez and keep each other company until the light comes back.</p>
+
+  <div class="detail-grid">
+    <div class="detail">
+      <div class="d-label">When</div>
+      <div class="d-main" data-fill="dateShort"></div>
+      <div class="d-note" data-fill="timeLine"></div>
+    </div>
+    <div class="detail">
+      <div class="d-label">Where</div>
+      <div class="d-main" data-fill="place"></div>
+      <div class="d-note" data-fill="placeNote"></div>
+    </div>
+    <div class="detail">
+      <div class="d-label">Wear</div>
+      <div class="d-main" data-fill="dress"></div>
+      <div class="d-note" data-fill="dressNote"></div>
+    </div>
+    <div class="detail">
+      <div class="d-label">Bring</div>
+      <div class="d-main" data-fill="bring"></div>
+      <div class="d-note" data-fill="bringNote"></div>
+    </div>
+  </div>
+
+  <h3>How the Night Unfolds</h3>
+  <ol class="timeline" id="timeline"></ol>
+
+  <div class="tip"><strong>Kids, elders, first-timers:</strong> all welcome. Yalda is a family night. You don't need to know anything about it to come. Just show up hungry.</div>
+</section>
+
+<!-- ═══ BY THE NUMBERS ═══ -->
+<section class="section">
+  <h2>The Longest Night, in Numbers</h2>
+  <p class="section-subtitle">Los Angeles, December 21–22, 2026</p>
+  <div class="fact-grid">
+    <div class="fact"><div class="fact-num">14h 07m</div><div class="fact-label">of darkness</div></div>
+    <div class="fact"><div class="fact-num">4:48 pm</div><div class="fact-label">sunset</div></div>
+    <div class="fact"><div class="fact-num">6:55 am</div><div class="fact-label">sunrise, Dec 22</div></div>
+    <div class="fact"><div class="fact-num">40</div><div class="fact-label">days of Chelleh begin</div></div>
+  </div>
+  <div class="tip"><strong>The good news:</strong> starting Tuesday, every day gets a little longer. That's what we're celebrating.</div>
+</section>
+
+<div class="divider"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M8 3l3-3 3 3-1 2h-4z" fill="#6E0F22"/><circle cx="11" cy="15" r="10" fill="#9E1B32" opacity=".75"/><circle cx="8" cy="14" r="1.6" fill="#F0C4C6"/><circle cx="13" cy="12" r="1.6" fill="#F0C4C6"/><circle cx="12" cy="18" r="1.6" fill="#F0C4C6"/></svg></div>
+
+<!-- ═══ HISTORY ═══ -->
+<section class="section" id="history">
+  <h2><span class="fa" lang="fa">تاریخچه</span>A Short History of Yalda</h2>
+  <p class="section-subtitle">One of the oldest celebrations still kept today.</p>
+
+  <h3>The night darkness peaks</h3>
+  <p class="body">Shab-e Yalda (also called <em>Shab-e Chelleh</em>) falls on the winter solstice, the longest night of the year. In ancient Persia this was the night darkness reached its height. People believed evil was strongest in the dark, so families gathered and stayed awake together, keeping fires and lamps burning until dawn.</p>
+
+  <h3>The birth of the sun</h3>
+  <p class="body">From the next morning the days begin to lengthen, so the night came to stand for light winning out over darkness. In Zoroastrian and older Mithraic belief it was linked to the birth of Mithra, a god of light and the sun. The word <em>Yalda</em> comes from Syriac and means "birth." It reached Persian through Syriac-speaking Christians, who used it for the Nativity.</p>
+
+  <h3>Chelleh: the first of forty</h3>
+  <p class="body"><em>Chelleh</em> means "forty." Yalda opens the <em>Chelleh-ye Bozorg</em>, the "great forty," the coldest forty days of winter. Families ate summer fruit saved for the occasion, like watermelon and pomegranate, to carry the warmth of summer into the cold months.</p>
+
+  <h3>Yalda today</h3>
+  <p class="body">The tradition has lasted through dynasties, religions and migrations. Today Iranians and Persian-speaking communities around the world keep it, from Tehran to Kabul, Dushanbe and Los Angeles. In 2022 UNESCO added Yalda/Chelleh to its list of the Intangible Cultural Heritage of Humanity, nominated jointly by Iran and Afghanistan. However it's kept, the heart of it is the same: be with the people you love, share food and poetry, and wait for the light together.</p>
+
+  <div class="history-quote">
+    <span class="fa" lang="fa">صبح امید که شد معتکف پردهٔ غیب<br>گو برون آی که کار شب تار آخر شد</span>
+    <div class="en">"The dawn of hope has hidden behind the veil.<br>Tell it to come out: the work of the dark night is done."</div>
+    <div class="src">Hafez</div>
+  </div>
+</section>
+
+<!-- ═══ TRADITIONS ═══ -->
+<section class="section" id="traditions">
+  <h2><span class="fa" lang="fa">سفرهٔ یلدا</span>On the Yalda Table</h2>
+  <p class="section-subtitle">What you'll find on the table, and why it's there.</p>
+  <div class="trad-grid">
+    <div class="trad"><svg class="icon" width="30" height="34" viewBox="0 0 22 26" aria-hidden="true"><path d="M8 3l3-3 3 3-1 2h-4z" fill="#6E0F22"/><circle cx="11" cy="15" r="10" fill="#9E1B32"/><circle cx="8" cy="14" r="1.6" fill="#F0C4C6"/><circle cx="13" cy="12" r="1.6" fill="#F0C4C6"/><circle cx="12" cy="18" r="1.6" fill="#F0C4C6"/><circle cx="7.5" cy="19" r="1.4" fill="#F0C4C6"/></svg><div class="name">Pomegranate<span class="fa" lang="fa">انار</span></div><p>Its red is the glow of dawn and the color of life. Its hundreds of seeds stand for fertility and abundance. Seeds go on everything, often with a sprinkle of golpar (angelica).</p></div>
+    <div class="trad"><span class="icon">🍉</span><div class="name">Watermelon<span class="fa" lang="fa">هندوانه</span></div><p>A piece of summer saved for the middle of winter. Tradition says eating it on Yalda keeps you warm and healthy through the cold forty days ahead.</p></div>
+    <div class="trad"><span class="icon">📖</span><div class="name">Fal-e Hafez<span class="fa" lang="fa">فال حافظ</span></div><p>Make a wish, open the Divan of Hafez to a random page, and read the poem aloud. Whatever it says is your fortune for the year. You can try it below.</p></div>
+    <div class="trad"><span class="icon">🥜</span><div class="name">Ajil<span class="fa" lang="fa">آجیل</span></div><p>Nuts, roasted seeds and dried fruit like pistachios, almonds, figs and mulberries. Something to snack on all night while the stories go on.</p></div>
+    <div class="trad"><span class="icon">🕯️</span><div class="name">Candles &amp; Korsi<span class="fa" lang="fa">کرسی</span></div><p>Lights stay burning all night against the dark. Traditionally families sat around the korsi, a low table over a heater covered in thick blankets.</p></div>
+    <div class="trad"><span class="icon">📜</span><div class="name">Stories &amp; Shahnameh<span class="fa" lang="fa">شاهنامه</span></div><p>Elders tell stories and recite Ferdowsi's Book of Kings, the epics of Rostam and Sohrab, until everyone is too sleepy or too full to go on.</p></div>
+  </div>
+</section>
+
+<!-- ═══ FAL-E HAFEZ ═══ -->
+<section class="night-band" id="hafez">
+  <h2><span class="fa" lang="fa">فال حافظ</span>Take a Fal Before You Come</h2>
+  <p class="lead">Close your eyes, make a wish, then tap the button. Hafez will answer.</p>
+  <div class="fal-card" id="falCard">
+    <div class="en">Your verse will appear here.</div>
+  </div>
+  <button class="btn gold" id="falBtn" type="button">Open the Divan</button>
+  <p class="fal-hint">At the party we'll do it the real way, with the book.</p>
+</section>
+
+<!-- ═══ RSVP ═══ -->
+<section class="section" id="rsvp">
+  <h2><span class="fa" lang="fa">خوش آمدید</span>RSVP</h2>
+  <p class="section-subtitle" data-fill="rsvpBy"></p>
+
+  <form class="rsvp-form" id="rsvpForm" novalidate>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
+    </div>
+
+    <fieldset class="field">
+      <legend>Will you be there?</legend>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Yes<small>wouldn't miss it</small></span></label>
+        <label class="choice"><input type="radio" name="attending" value="maybe"><span>Maybe<small>will try</small></span></label>
+        <label class="choice"><input type="radio" name="attending" value="no"><span>Can't<small>with you in spirit</small></span></label>
+      </div>
+    </fieldset>
+
+    <div class="when-yes" id="whenYes">
+      <div class="field">
+        <label>Bringing anyone? <span class="hint">(your +1s)</span></label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="One fewer guest">−</button>
+          <output id="plusCount" aria-live="polite">0</output>
+          <button type="button" id="plus" aria-label="One more guest">+</button>
+        </div>
+        <div class="guest-names" id="guestNames"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="contact">Phone or email <span class="hint">(so we can send you the address and any updates)</span></label>
+      <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
+    </div>
+
+    <div class="field when-yes" id="bringField">
+      <label for="dish">Bringing something for the sofreh? <span class="hint">(optional: ajil, a dessert, a favorite poem…)</span></label>
+      <input type="text" id="dish" name="dish" maxlength="120">
+    </div>
+
+    <div class="field">
+      <label for="note">A note for the hosts <span class="hint">(optional)</span></label>
+      <textarea id="note" name="note" maxlength="600"></textarea>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button></div>
+    <div class="form-msg" id="formMsg" role="status"></div>
+  </form>
+
+  <div class="thanks" id="thanks" hidden>
+    <span class="fa" lang="fa">یلدا مبارک</span>
+    <div class="big" id="thanksTitle">Merci! We've got you down.</div>
+    <p id="thanksBody"></p>
+    <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add it to your calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <h2>Good to Know</h2>
+  <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Eat, talk, listen to poetry, and stay as late as you like. There's no ceremony to follow. If you want to join in, read a verse when the Hafez comes around.</p></details>
+  <details><summary>Do I need to stay up until sunrise?</summary><p>Not at all. Traditionally families stayed up past midnight, and some went all the way to dawn. Come and go whenever suits you.</p></details>
+  <details><summary>Can I bring my kids?</summary><p>Yes. Yalda has always been a night for the whole family. Just count them in your +1s.</p></details>
+  <details><summary>What should I say?</summary><p><span class="fa" lang="fa">یلدا مبارک</span> <em>Yalda mobarak</em>, "happy Yalda." That's all you need.</p></details>
+</section>
+
+<footer class="footer">
+  <span class="footer-ornament">&diams; &diams; &diams;</span>
+  <span class="fa" lang="fa">یلدا مبارک</span>
+  May your night be long and your year be bright.
+  <div data-fill="hostLine" style="font-size:.7em;font-family:'Lora',serif;font-style:normal;margin-top:10px;"></div>
+</footer>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   EVENT DETAILS: edit these.
+   ═══════════════════════════════════════════════════════════ */
+const EVENT = {
+  hosts: "Jay & Raye",
+  start: "2026-12-21T19:00:00-08:00",   // Monday, Dec 21, 7:00 pm Pacific
+  end:   "2026-12-22T00:00:00-08:00",
+  timeLine: "7:00 pm until late",
+  place: "Our home, Los Angeles",
+  placeNote: "We'll text or email the address once you RSVP.",
+  dress: "Something red",
+  dressNote: "Pomegranate, garnet, burgundy. Any shade counts.",
+  bring: "Just yourself",
+  bringNote: "If you'd like, bring a dessert, some ajil, or a poem to read.",
+  rsvpBy: "Kindly reply by Saturday, December 19",
+  schedule: [
+    ["7:00", "Doors open", "Tea, ajil and candlelight. Find a cozy spot."],
+    ["8:00", "Dinner", "A Persian spread: rice, stews and everything that goes with them."],
+    ["9:30", "Fruit & sweets", "Pomegranate seeds and watermelon, the main event."],
+    ["10:00", "Fal-e Hafez", "We pass around the Divan. Make a wish and read your verse."],
+    ["Late", "Stories until the light", "Music, games and stories for whoever's still awake."]
+  ]
+};
+
+/* RSVP storage: Supabase table "yalda_rsvps" (insert-only for the public).
+   Leave url empty to run the page as a design preview. */
+const RSVP_BACKEND = {
+  supabaseUrl: "",
+  supabaseAnonKey: ""
+};
+
+/* ═══════════════════════════════════════════════════════════ */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const start = new Date(EVENT.start), end = new Date(EVENT.end);
+  const tz = "America/Los_Angeles";
+  const fmt = (o) => new Intl.DateTimeFormat("en-US", { timeZone: tz, ...o }).format(start);
+
+  const gcal = (() => {
+    const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const p = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Shab-e Yalda · The Longest Night",
+      dates: z(start) + "/" + z(end),
+      details: "Pomegranates, poetry and candlelight with " + EVENT.hosts + ". Wear something red. " + location.href.split("#")[0],
+      location: EVENT.place
+    });
+    return "https://calendar.google.com/calendar/render?" + p.toString();
+  })();
+
+  const fills = {
+    dateLine: fmt({ weekday: "long", month: "long", day: "numeric" }) + " · " + EVENT.timeLine.replace(" until late", ""),
+    dateShort: fmt({ weekday: "long", month: "long", day: "numeric" }),
+    timeLine: EVENT.timeLine,
+    place: EVENT.place, placeNote: EVENT.placeNote,
+    dress: EVENT.dress, dressNote: EVENT.dressNote,
+    bring: EVENT.bring, bringNote: EVENT.bringNote,
+    rsvpBy: EVENT.rsvpBy,
+    hostLine: "With love, " + EVENT.hosts
+  };
+  document.querySelectorAll("[data-fill]").forEach((el) => {
+    const k = el.dataset.fill;
+    if (k === "calLink") el.href = gcal; else el.textContent = fills[k] ?? "";
+  });
+
+  // Timeline
+  const tl = $("#timeline");
+  EVENT.schedule.forEach(([t, what, why]) => {
+    const li = document.createElement("li");
+    li.innerHTML = '<div class="t"></div><div><div class="what"></div><div class="why"></div></div>';
+    li.querySelector(".t").textContent = t;
+    li.querySelector(".what").textContent = what;
+    li.querySelector(".why").textContent = why;
+    tl.appendChild(li);
+  });
+
+  // Stars
+  const stars = $(".stars");
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+    if (Math.random() < 0.15) { s.style.width = s.style.height = "3px"; }
+    stars.appendChild(s);
+  }
+
+  // Countdown
+  const cd = $("#countdown");
+  function tick() {
+    const ms = start - Date.now();
+    if (ms <= 0) {
+      cd.className = "countdown done";
+      cd.textContent = Date.now() < end ? "Tonight is the night. Yalda mobarak!" : "Yalda mobarak. Thank you for a beautiful night.";
+      return;
+    }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    cd.innerHTML = [[d, "days"], [h, "hours"], [m, "min"], [s, "sec"]]
+      .map(([n, l]) => "<div><b>" + String(n).padStart(2, "0") + "</b><span>" + l + "</span></div>").join("");
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // Fal-e Hafez
+  const FAL = [
+    ["یوسف گم گشته باز آید به کنعان غم مخور<br>کلبهٔ احزان شود روزی گلستان غم مخور",
+     "Lost Joseph will come home to Canaan. Do not grieve.<br>The house of sorrow will one day be a rose garden. Do not grieve.",
+     "What you've been waiting for is on its way back to you."],
+    ["صبح امید که شد معتکف پردهٔ غیب<br>گو برون آی که کار شب تار آخر شد",
+     "The dawn of hope has hidden behind the veil.<br>Tell it to come out: the work of the dark night is done.",
+     "Your hardest stretch is behind you. Light is coming."],
+    ["هرگز نمیرد آن که دلش زنده شد به عشق<br>ثبت است بر جریدهٔ عالم دوام ما",
+     "One whose heart is brought to life by love never dies.<br>Our lasting is written in the record of the world.",
+     "Love is your strength this year. Lead with it."],
+    ["ساقیا برخیز و درده جام را<br>خاک بر سر کن غم ایام را",
+     "Rise, cupbearer, and pass the cup.<br>Bury the sorrows of the passing days.",
+     "Let go of old worries and celebrate what's in front of you."],
+    ["شب تاریک و بیم موج و گردابی چنین هایل<br>کجا دانند حال ما سبکباران ساحل‌ها",
+     "A dark night, the fear of waves, a whirlpool this fierce.<br>How could those resting lightly on the shore know our state?",
+     "You've carried more than people know. Better days are coming, and the right people will see you."],
+    ["دیدار شد میسر و بوس و کنار هم<br>از بخت شکر دارم و از روزگار هم",
+     "The meeting came to pass, embrace and kiss as well.<br>I give thanks to fortune, and to the times as well.",
+     "A meeting or reunion you've hoped for is in your future. Be grateful and open."],
+    ["در ازل پرتو حسنت ز تجلی دم زد<br>عشق پیدا شد و آتش به همه عالم زد",
+     "In the beginning, the light of your beauty shone out,<br>love appeared, and set the whole world on fire.",
+     "Something beautiful is starting. Let yourself be moved by it."]
+  ];
+  let lastFal = -1;
+  $("#falBtn").addEventListener("click", () => {
+    let i; do { i = Math.floor(Math.random() * FAL.length); } while (i === lastFal);
+    lastFal = i;
+    const c = $("#falCard");
+    c.classList.remove("reveal"); void c.offsetWidth; c.classList.add("reveal");
+    c.innerHTML = '<div class="fa" lang="fa">' + FAL[i][0] + '</div><div class="en">' + FAL[i][1] + '</div><div class="meaning">' + FAL[i][2] + "</div>";
+    $("#falBtn").textContent = "Ask again";
+  });
+
+  // RSVP form
+  const form = $("#rsvpForm"), msg = $("#formMsg");
+  let plus = 0; const MAX_PLUS = 6;
+  const names = $("#guestNames");
+  function renderGuests() {
+    $("#plusCount").textContent = plus;
+    const existing = [...names.querySelectorAll("input")].map((i) => i.value);
+    names.innerHTML = "";
+    for (let i = 0; i < plus; i++) {
+      const inp = document.createElement("input");
+      inp.type = "text"; inp.maxLength = 80; inp.required = true;
+      inp.placeholder = "Name of guest " + (i + 1);
+      inp.setAttribute("aria-label", "Name of guest " + (i + 1));
+      inp.value = existing[i] || "";
+      names.appendChild(inp);
+    }
+  }
+  $("#plus").onclick = () => { if (plus < MAX_PLUS) { plus++; renderGuests(); names.lastElementChild?.focus(); } };
+  $("#minus").onclick = () => { if (plus > 0) { plus--; renderGuests(); } };
+
+  function syncAttending() {
+    const v = form.attending.value;
+    $("#whenYes").hidden = v === "no";
+    $("#bringField").hidden = v === "no";
+  }
+  form.querySelectorAll('input[name=attending]').forEach((r) => r.addEventListener("change", syncAttending));
+
+  const configured = !!(RSVP_BACKEND.supabaseUrl && RSVP_BACKEND.supabaseAnonKey);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "form-msg"; msg.textContent = "";
+    if (form.website.value) return; // bot
+    const attending = form.attending.value;
+    const guestNames = attending === "no" ? [] : [...names.querySelectorAll("input")].map((i) => i.value.trim());
+    const row = {
+      name: form.name.value.trim(),
+      attending,
+      plus_ones: guestNames.length,
+      plus_one_names: guestNames,
+      contact: form.contact.value.trim(),
+      bringing: attending === "no" ? null : (form.dish.value.trim() || null),
+      note: form.note.value.trim() || null
+    };
+    if (!row.name) { return fail("Please add your name.", form.name); }
+    if (guestNames.some((n) => !n)) { return fail("Please add a name for each of your guests.", names.querySelector("input:placeholder-shown")); }
+    if (!row.contact) { return fail("Please add a phone number or email so we can send you the address.", form.contact); }
+
+    const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      if (configured) {
+        const res = await fetch(RSVP_BACKEND.supabaseUrl.replace(/\/$/, "") + "/rest/v1/yalda_rsvps", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: RSVP_BACKEND.supabaseAnonKey,
+            Authorization: "Bearer " + RSVP_BACKEND.supabaseAnonKey,
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(row)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+      } else {
+        await new Promise((r) => setTimeout(r, 600));
+        console.info("Preview mode: RSVP not saved", row);
+      }
+      try { localStorage.setItem("yalda-rsvp", JSON.stringify(row)); } catch (_) {}
+      showThanks(row, !configured);
+    } catch (err) {
+      fail("Something went wrong sending your RSVP. Please try again, or text us instead.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Send RSVP";
+    }
+  });
+
+  function fail(text, focusEl) {
+    msg.className = "form-msg err"; msg.textContent = text;
+    if (focusEl) focusEl.focus();
+  }
+
+  function showThanks(row, preview, scroll = true) {
+    form.hidden = true; $("#thanks").hidden = false;
+    const first = row.name.split(" ")[0];
+    const n = 1 + row.plus_ones;
+    if (row.attending === "no") {
+      $("#thanksTitle").textContent = "We'll miss you, " + first + ".";
+      $("#thanksBody").textContent = "Thank you for letting us know. Light a candle wherever you are tonight.";
+    } else {
+      $("#thanksTitle").textContent = (row.attending === "yes" ? "Merci, " : "Thanks, ") + first + "! " + (row.attending === "yes" ? "See you on the longest night." : "We hope you can make it.");
+      $("#thanksBody").textContent = "We have you down for " + n + (n === 1 ? " guest" : " guests") +
+        (row.plus_one_names.length ? " (you + " + row.plus_one_names.join(", ") + ")" : "") +
+        ". We'll send the address to " + row.contact + ".";
+    }
+    if (preview) $("#thanksBody").textContent += " (Preview mode: this RSVP was not saved.)";
+    if (scroll) $("#rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("#editRsvp").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#thanks").hidden = true; form.hidden = false;
+  });
+
+  // Prefill from a previous RSVP on this device
+  try {
+    const prev = JSON.parse(localStorage.getItem("yalda-rsvp") || "null");
+    if (prev) {
+      form.name.value = prev.name || "";
+      form.contact.value = prev.contact || "";
+      form.dish.value = prev.bringing || "";
+      form.note.value = prev.note || "";
+      const r = form.querySelector('input[name=attending][value="' + prev.attending + '"]'); if (r) r.checked = true;
+      plus = Math.min(prev.plus_ones || 0, MAX_PLUS); renderGuests();
+      names.querySelectorAll("input").forEach((inp, i) => (inp.value = (prev.plus_one_names || [])[i] || ""));
+      showThanks(prev, false, false);
+    }
+  } catch (_) {}
+  syncAttending();
+})();
+</script>
+</body>
+</html>
