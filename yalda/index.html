@@ -497,7 +497,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
       </fieldset>
 
       <div class="field when-yes" id="whenYes">
-        <label>Bringing friends? <span class="hint">(+1s are welcome)</span></label>
+        <label>Bringing friends? <span class="hint">(up to 2 guests)</span></label>
         <div class="stepper">
           <button type="button" id="minus" aria-label="One fewer guest">−</button>
           <output id="plusCount" aria-live="polite">0</output>
@@ -752,7 +752,7 @@ const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
 
   // RSVP form
   const form = $("#rsvpForm"), msg = $("#formMsg");
-  let plus = 0; const MAX_PLUS = 6;
+  let plus = 0; const MAX_PLUS = 2;
   const names = $("#guestNames");
   function renderGuests() {
     $("#plusCount").textContent = plus;
