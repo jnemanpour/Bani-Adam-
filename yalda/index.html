@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jay's First Yalda</title>
+<title>Jay's First Shabeh Yalda</title>
 <meta name="claude:search" content="An invitation page for a Yalda night, the Persian winter solstice gathering, with an RSVP form for guests and their plus-ones. Tabs cover the evening, the history of Yalda, the sofreh spread and a Fal-e Hafez poetry fortune. Dark burgundy, candlelit pomegranate artwork with cream cards.">
-<meta name="description" content="Jay's first Yalda. Monday, December 21 in Los Angeles. Friends welcome. Bring a poem, a story or a song to share.">
-<meta property="og:title" content="Jay's First Yalda">
+<meta name="description" content="Jay's first Yalda. Monday, December 21 in Los Angeles. Friends welcome. Bring a poem, a story or an instrument to share.">
+<meta property="og:title" content="Jay's First Shabeh Yalda">
 <meta property="og:description" content="Monday, December 21 in Los Angeles. Pomegranates, poetry and the longest night of the year. Friends welcome. Please RSVP.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:type" content="website">
@@ -99,7 +99,7 @@ a { color: var(--pom); }
   border-radius: 24px; margin-bottom: 0;
   background: var(--night-grad);
   box-shadow: 0 10px 44px rgba(22,10,14,0.35);
-  display: grid; grid-template-columns: 1fr 1fr; min-height: 520px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; min-height: 560px;
 }
 .hero-art { position: relative; min-height: 100%; }
 .hero-art img {
@@ -117,13 +117,32 @@ a { color: var(--pom); }
   -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
           mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
 }
-.stars { position: absolute; inset: 0 40% 30% 0; pointer-events: none; }
-.stars i {
+.sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero > .sky { right: 50%; }
+.night-band > .sky { position: absolute; }
+.night-band .sun { bottom: -185px; }
+.night-band .fal-hint { position: relative; z-index: 1; }
+.sky .stars { position: absolute; inset: -15%; animation: drift 120s linear infinite alternate, starfade 40s ease-in forwards; }
+@keyframes drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-6%, 3%) rotate(6deg); } }
+@keyframes starfade { 0%, 30% { opacity: 1; } 100% { opacity: .25; } }
+.sky .dawn {
+  position: absolute; inset: 0; opacity: 0; animation: dawn 40s ease-in forwards;
+  background: linear-gradient(0deg, rgba(242,150,70,0.5) 0%, rgba(190,70,60,0.22) 35%, transparent 70%);
+}
+@keyframes dawn { 0%, 20% { opacity: 0; } 100% { opacity: 1; } }
+.sky .sun {
+  position: absolute; left: 50%; bottom: -130px; width: 240px; height: 240px; margin-left: -120px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF1C9 0%, #FFD27A 22%, #F2A548 38%, rgba(232,110,60,0.35) 55%, transparent 70%);
+  opacity: 0; animation: rise 40s cubic-bezier(.3,0,.3,1) forwards;
+}
+@keyframes rise { 0%, 15% { transform: translateY(60px); opacity: 0; } 40% { opacity: .7; } 100% { transform: translateY(-40px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sky .stars, .sky .dawn, .sky .sun { animation: none; } .sky .sun, .sky .dawn { opacity: 0; } }
+.sky .stars i {
   position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #FFF3D6;
   animation: twinkle 4s ease-in-out infinite; opacity: 0;
 }
 @keyframes twinkle { 0%,100% { opacity: 0; } 50% { opacity: .75; } }
-@media (prefers-reduced-motion: reduce) { .stars i { animation: none; opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .sky .stars i { animation: none; opacity: .4; } }
 
 .hero-content { position: relative; z-index: 1; padding: 34px 24px 18px; text-align: center; }
 .arch-frame { max-width: 540px; margin: 0 auto; padding: 40px 20px 10px; position: relative; }
@@ -168,7 +187,7 @@ a { color: var(--pom); }
   .hero-art { min-height: 0; margin-top: -40px; }
   .hero-art img { position: static; height: auto; aspect-ratio: 1122 / 640; object-position: 50% 100%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
-  .stars { inset: 0 0 50% 0; }
+  .hero > .sky { right: 0; bottom: 40%; }
   .hero-foot { padding-bottom: 8px; }
 }
 @media (max-width: 600px) {
@@ -371,13 +390,18 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 
 /* Night in numbers strip */
 .numbers {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 14px 0 0;
-  background: rgba(196,154,60,0.25); border-radius: 16px; overflow: hidden; border: 1px solid rgba(196,154,60,0.25);
+  grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(22,10,14,0.72); backdrop-filter: blur(6px); border-top: 1px solid rgba(228,200,122,0.25);
 }
-.numbers div { background: var(--warm-white); text-align: center; padding: 14px 8px; }
-.numbers b { display: block; font-family: 'Playfair Display', serif; font-size: 1.45em; color: var(--pom); font-weight: 600; line-height: 1.2; }
-.numbers span { font-size: .85em; color: var(--text-light); }
-@media (max-width: 600px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers b { font-size: 1.2em; } }
+.numbers div { text-align: center; padding: 14px 8px; border-left: 1px solid rgba(228,200,122,0.15); }
+.numbers div:first-child { border-left: 0; }
+.numbers b { display: block; font-family: 'Playfair Display', serif; font-size: 1.4em; color: var(--gold-light); font-weight: 600; line-height: 1.2; }
+.numbers span { font-size: .82em; color: var(--rose-light); }
+.hero-text { grid-row: 1; }
+.hero-art { grid-row: 1; }
+@media (max-width: 820px) { .numbers { grid-row: 3; } .hero-art { grid-row: 2; } }
+@media (max-width: 600px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers div:nth-child(3) { border-left: 0; } .numbers div:nth-child(n+3) { border-top: 1px solid rgba(228,200,122,0.15); } .numbers b { font-size: 1.2em; } }
 
 /* Tabs */
 .tabs {
@@ -408,7 +432,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#invite" class="nav-logo"><span class="fa">یلدا</span> Jay's First Yalda</a>
+    <a href="#invite" class="nav-logo"><span class="fa">یلدا</span> Jay's First Shabeh Yalda</a>
     <a href="#invite" class="nav-rsvp btn primary" data-tab-link="invite">RSVP</a>
   </div>
 </nav>
@@ -418,31 +442,29 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 <!-- ═══ HERO ═══ -->
 <header class="hero">
   <div class="hero-pattern"></div>
-  <div class="stars" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"><div class="dawn"></div><div class="stars"></div><div class="sun"></div></div>
   <div class="hero-text">
     <div class="hero-content">
       <div class="arch-frame">
         <div class="hero-eyebrow" data-fill="hostsEyebrow"></div>
         <div class="hero-farsi fa" lang="fa">شب یلدا</div>
-        <h1>Jay's First Yalda<em>Join together for the longest night of the year.</em></h1>
+        <h1>Jay's First Shabeh Yalda<em>Join together for the longest night of the year.</em></h1>
         <div class="hero-date" data-fill="dateLine"></div>
-        <div class="hero-sub">Friends welcome. Bring someone.</div>
+        <div class="hero-sub">Friends welcome.</div>
       </div>
     </div>
     <div class="hero-foot">
       <div class="countdown" id="countdown" aria-live="polite"></div>
     </div>
   </div>
-  <div class="hero-art"><img src="yalda-art.jpg" alt="Watermelon, an open pomegranate, a book of poetry and two red candles on burgundy velvet" width="1122" height="1402"></div>
-</header>
-
-<!-- ═══ NIGHT IN NUMBERS ═══ -->
-<div class="numbers" aria-label="The longest night in numbers">
+  <div class="numbers" aria-label="The longest night in numbers">
   <div><b>14h 07m</b><span>of darkness</span></div>
   <div><b>4:48 pm</b><span>sunset</span></div>
   <div><b>6:55 am</b><span>sunrise</span></div>
   <div><b>40</b><span>days of winter begin</span></div>
 </div>
+  <div class="hero-art"><img src="yalda-art.jpg" alt="Watermelon, an open pomegranate, a book of poetry and two red candles on burgundy velvet" width="1122" height="1402"></div>
+</header>
 
 <!-- ═══ TABS ═══ -->
 <div class="tabs" role="tablist">
@@ -490,7 +512,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
       </div>
 
       <div class="field when-yes" id="bringField">
-        <label for="dish">What will you share? <span class="hint">(optional: a poem, a story, a song, anything that means something to you)</span></label>
+        <label for="dish">What will you share? <span class="hint">(optional: a poem, a story, an instrument, anything that means something to you)</span></label>
         <input type="text" id="dish" name="dish" maxlength="160">
       </div>
 
@@ -516,8 +538,8 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
   <div class="detail-grid">
     <div class="detail"><div class="d-label">When</div><div class="d-main" data-fill="dateShort"></div><div class="d-note" data-fill="timeLine"></div></div>
     <div class="detail"><div class="d-label">Where</div><div class="d-main" data-fill="address"></div><div class="d-note"><a href="#" data-fill="mapLink" target="_blank" rel="noopener">Open in Maps</a></div></div>
-    <div class="detail"><div class="d-label">Bring</div><div class="d-main">Something to share</div><div class="d-note">A poem, a story, a song, a memory. Anything that means something to you. We'll go around and share them through the night.</div></div>
-    <div class="detail"><div class="d-label">Wear</div><div class="d-main">Something comfortable</div><div class="d-note">Red if you have it. We'll be on cushions on the floor, so dress for lounging.</div></div>
+    <div class="detail"><div class="d-label">Bring</div><div class="d-main">Something to share</div><div class="d-note">A poem, a story, an instrument, a memory. Anything that means something to you. We'll go around and share them through the night.</div></div>
+    <div class="detail"><div class="d-label">Wear</div><div class="d-main">Come ready to relax and be comfortable</div><div class="d-note">We'll be on cushions on the floor.</div></div>
   </div>
 </section>
 
@@ -525,13 +547,13 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 <section class="tab" id="tab-night" role="tabpanel" hidden>
   <div class="section">
     <h2>The Night</h2>
-    <p class="body">This is my first Yalda. We're keeping it simple: friends, food, red fruit, and nowhere to be until morning. We'll be on cushions around a sofreh, eating and taking turns sharing what people brought. Come early or late and stay as long as you like.</p>
+    <p class="body">This is my first Yalda. We're keeping it simple: friends, light bites and fruit all night, and nowhere to be until morning. We'll be on cushions around a sofreh, snacking and taking turns sharing what people brought. Come early or late and stay as long as you like.</p>
     <ol class="timeline" id="timeline"></ol>
   </div>
   <div class="section">
     <h2>Good to Know</h2>
-    <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Eat, talk, listen. If you brought something to share, you'll get a turn. If you didn't, that's fine too.</p></details>
-    <details><summary>Can I bring friends?</summary><p>Yes, please. Just add them to your RSVP so we have enough food and cushions.</p></details>
+    <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Relax, snack, talk, listen. If you brought something to share, you'll get a turn. If you didn't, that's fine too.</p></details>
+    <details><summary>Can I bring friends?</summary><p>Yes, please. Just add them to your RSVP so we have enough bites and cushions.</p></details>
     <details><summary>Do I need to stay until sunrise?</summary><p>No. Some people traditionally stay up all night. Leave whenever you want.</p></details>
     <details><summary>Will I be sitting on the floor?</summary><p>If you want to. There will be cushions and pillows on the floor, plus chairs and the couch.</p></details>
     <details><summary>What do I say when I walk in?</summary><p><span class="fa" lang="fa">یلدا مبارک</span> <em>Yalda mobarak</em>, "happy Yalda."</p></details>
@@ -587,6 +609,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 <!-- ═══ TAB: FAL-E HAFEZ ═══ -->
 <section class="tab" id="tab-hafez" role="tabpanel" hidden>
   <div class="night-band">
+    <div class="sky" aria-hidden="true"><div class="dawn"></div><div class="stars"></div><div class="sun"></div></div>
     <h2><span class="fa" lang="fa">فال حافظ</span>Fal-e Hafez</h2>
     <p class="lead">On Yalda, people make a wish, open the poems of Hafez to a random page, and read what comes up as their fortune. Make a wish and try it.</p>
     <div class="fal-card" id="falCard"><div class="en">Your verse will show up here.</div></div>
@@ -608,18 +631,18 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
    ═══════════════════════════════════════════════════════════ */
 const EVENT = {
   hosts: "Jay & Raye",
-  start: "2026-12-21T19:00:00-08:00",   // Monday, Dec 21, 7:00 pm Pacific
+  start: "2026-12-21T19:30:00-08:00",   // Monday, Dec 21, 7:30 pm Pacific
   end:   "2026-12-22T01:00:00-08:00",
-  timeLine: "7:00 pm until late",
-  address: "ADDRESS GOES HERE, Los Angeles, CA",
+  timeLine: "7:30 pm until late",
+  address: "2137 Kerwood Ave, Los Angeles, CA 90025",
   rsvpBy: "Please reply by Saturday, December 19",
   schedule: [
-    ["7:00", "Come in, get comfortable", "Tea, ajil, candles. Shoes off, find a cushion."],
-    ["8:00", "Eat", "Persian food on the sofreh. Help yourself all night."],
+    ["7:30", "Come in, get comfortable", "Tea, ajil, candles. Shoes off, find a cushion."],
+    ["8:00", "Light bites and fruit", "Out on the sofreh all night. Help yourself."],
     ["9:00", "Pomegranate and watermelon", "The red fruit comes out."],
-    ["9:30", "Go around the room", "Everyone shares what they brought: a poem, a story, a song."],
+    ["9:30", "Sharing", "Everyone shares what they brought: a poem, a story, an instrument."],
     ["10:30", "Fal-e Hafez", "Make a wish, open the book, read your verse."],
-    ["Late", "Stay as long as you want", ""]
+    ["Late", "Connect and chat", "Stay as long as you want."]
   ]
 };
 
@@ -634,8 +657,8 @@ const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
   const fmt = (o) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", ...o }).format(start);
   const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const gcal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
-    action: "TEMPLATE", text: "Jay's First Yalda", dates: z(start) + "/" + z(end),
-    details: "Yalda night with " + EVENT.hosts + ". Bring a poem, a story or a song to share. " + location.href.split("#")[0],
+    action: "TEMPLATE", text: "Jay's First Shabeh Yalda", dates: z(start) + "/" + z(end),
+    details: "Yalda night with " + EVENT.hosts + ". Bring a poem, a story or an instrument to share. " + location.href.split("#")[0],
     location: EVENT.address
   });
   const fills = {
@@ -673,13 +696,15 @@ const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
   });
 
   // Stars
-  const stars = $(".stars");
-  for (let i = 0; i < 50; i++) {
-    const s = document.createElement("i");
-    s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
-    s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
-    stars.appendChild(s);
-  }
+  document.querySelectorAll(".sky .stars").forEach((stars) => {
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement("i");
+      s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+      if (Math.random() < 0.15) s.style.width = s.style.height = "3px";
+      stars.appendChild(s);
+    }
+  });
 
   // Countdown
   const cd = $("#countdown");
