@@ -618,6 +618,27 @@ summary::after { color: var(--gold-light); }
 .fp-en { color: rgba(244,214,150,0.72); }
 .fp-tail { flex: none; width: 46vw; height: 2px; margin-left: 16px; border-radius: 2px;
   background: linear-gradient(90deg, rgba(255,236,210,0.75), rgba(255,190,150,0.25) 40%, rgba(255,190,150,0)); }
+
+/* RSVP sent confirmation */
+.sent-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(10,4,7,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadeIn .3s ease; }
+.sent-modal[hidden] { display: none; }
+.sent-card { max-width: 440px; width: 100%; text-align: center; padding: 34px 26px 26px; border-radius: 22px;
+  background: linear-gradient(170deg, #2A0E16, #1A0A10); border: 1px solid rgba(228,200,122,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: pop .45s cubic-bezier(.2,1.3,.4,1); }
+.sent-check { color: var(--gold-light); }
+.sent-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .6s .25s ease forwards; }
+.sent-label { margin-top: 10px; font-size: .78em; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); }
+.sent-card h3 { font-family: 'Playfair Display', serif; font-size: 1.6em; color: #FFF6EA; line-height: 1.25; margin: 6px 0 8px; }
+.sent-card p { color: #D9C6B6; font-size: .95em; }
+.sent-cal { margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid rgba(228,200,122,0.18); display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sent-cal[hidden] { display: none; }
+.sent-cal-label { width: 100%; font-size: .85em; color: var(--gold-light); }
+.sent-card > .btn { margin-top: 16px; min-width: 140px; }
+body.modal-open { overflow: hidden; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent-modal, .sent-card { animation: none; } .sent-check path { animation: none; stroke-dashoffset: 0; } }
 </style>
 </head>
 <body>
@@ -808,6 +829,21 @@ summary::after { color: var(--gold-light); }
 </section>
 
 </main>
+
+<div class="sent-modal" id="sentModal" hidden role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+  <div class="sent-card">
+    <div class="sent-check" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="sent-label">RSVP sent</div>
+    <h3 id="sentTitle"></h3>
+    <p id="sentBody"></p>
+    <div class="sent-cal" id="sentCal">
+      <div class="sent-cal-label">Add it to your calendar</div>
+      <a class="btn gold" href="#" data-fill="calLink" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn ghost" href="#" id="icsLink" download="shabeh-yalda.ics">Apple / Outlook</a>
+    </div>
+    <button class="btn primary" type="button" id="sentDone">Done</button>
+  </div>
+</div>
 
 <footer class="footer">
   <span class="fa" lang="fa">یلدا مبارک</span>
@@ -1009,9 +1045,8 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
         } catch (_) { sent = false; }
       }
       row.sent = sent;
-      if (!sent) openEmail(row);
-      try { localStorage.setItem("yalda-rsvp", JSON.stringify(row)); } catch (_) {}
-      showThanks(row);
+      if (sent) showSent(row);
+      else { openEmail(row); showThanks(row); }
     } catch (err) {
       fail("Something went wrong. Please try again, or just text Jay.");
     } finally {
@@ -1054,6 +1089,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
       $("#thanksBody").textContent = "Got you down for " + n + (n === 1 ? "" : " people") +
         (row.plus_one_names.length ? ": you, " + row.plus_one_names.join(", ") : "") + ".";
     }
+    lastRow = row;
     $("#mailAgain").href = mailHref(row);
     $(".send-step").hidden = !!row.sent;
     if (scroll) $("#rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1061,9 +1097,59 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
 
   if (FORMSPREE_ID) $("#sendHint").hidden = true;
 
+  let lastRow = null;
+  function resetForm() {
+    form.reset(); plus = 0; renderGuests(); syncAttending();
+    msg.textContent = ""; $("#thanks").hidden = true; form.hidden = false;
+  }
+  function showSent(row) {
+    lastRow = row;
+    const first = row.name.split(" ")[0], n = 1 + row.plus_ones;
+    if (row.attending === "no") {
+      $("#sentTitle").textContent = "We'll miss you, " + first + ".";
+      $("#sentBody").textContent = "Thanks for letting us know. Yalda mobarak.";
+      $("#sentCal").hidden = true;
+    } else {
+      $("#sentTitle").textContent = "Looking forward to seeing you, " + first + "!";
+      $("#sentBody").textContent = "We have you down for " + n + (n === 1 ? "" : " people") +
+        (row.plus_one_names.length ? " (you, " + row.plus_one_names.join(", ") + ")" : "") +
+        ". Monday, December 21 at 7:30 pm.";
+      $("#sentCal").hidden = false;
+    }
+    resetForm();
+    $("#sentModal").hidden = false;
+    document.body.classList.add("modal-open");
+    $("#sentDone").focus();
+  }
+  function closeSent() {
+    $("#sentModal").hidden = true;
+    document.body.classList.remove("modal-open");
+    history.replaceState(null, "", location.pathname);
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#sentDone").addEventListener("click", closeSent);
+  $("#sentModal").addEventListener("click", (e) => { if (e.target.id === "sentModal") closeSent(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sentModal").hidden) closeSent(); });
+
+  // .ics file for Apple Calendar / Outlook
+  {
+    const z2 = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const esc = (t) => t.replace(/([,;\\])/g, "\\$1");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shabeh Yalda//EN", "BEGIN:VEVENT",
+      "UID:shabeh-yalda-2026@jnemanpour.github.io", "DTSTAMP:" + z2(new Date()),
+      "DTSTART:" + z2(start), "DTEND:" + z2(end),
+      "SUMMARY:" + esc("Our First Shabeh Yalda"),
+      "LOCATION:" + esc(EVENT.address),
+      "DESCRIPTION:" + esc("Yalda night with " + EVENT.hosts + ". Light bites and fruit. Bring a poem, a story or an instrument to share."),
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    $("#icsLink").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
   $("#copyRsvp").addEventListener("click", async () => {
     try {
-      const prev = JSON.parse(localStorage.getItem("yalda-rsvp") || "null");
+      const prev = lastRow || null;
       await navigator.clipboard.writeText(rsvpText(prev));
       $("#copyRsvp").textContent = "copied";
     } catch (_) { $("#copyRsvp").textContent = "copy didn't work"; }
@@ -1074,19 +1160,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
     $("#thanks").hidden = true; form.hidden = false;
   });
 
-  // Prefill from a previous RSVP on this device
-  try {
-    const prev = JSON.parse(localStorage.getItem("yalda-rsvp") || "null");
-    if (prev) {
-      form.name.value = prev.name || "";
-      form.contact.value = prev.contact || "";
-      form.note.value = prev.note || "";
-      const r = form.querySelector('input[name=attending][value="' + prev.attending + '"]'); if (r) r.checked = true;
-      plus = Math.min(prev.plus_ones || 0, MAX_PLUS); renderGuests();
-      names.querySelectorAll("input").forEach((inp, i) => (inp.value = (prev.plus_one_names || [])[i] || ""));
-      showThanks(prev, false);
-    }
-  } catch (_) {}
+  try { localStorage.removeItem("yalda-rsvp"); } catch (_) {}
   syncAttending();
 })();
 
