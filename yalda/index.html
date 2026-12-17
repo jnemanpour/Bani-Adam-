@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jay's First Shabeh Yalda</title>
+<title>Our First Shabeh Yalda</title>
 <meta name="claude:search" content="An invitation page for a Yalda night, the Persian winter solstice gathering, with an RSVP form for guests and their plus-ones. Tabs cover the evening, the history of Yalda, the sofreh spread and a Fal-e Hafez poetry fortune. Dark burgundy, candlelit pomegranate artwork with cream cards.">
-<meta name="description" content="Jay's first Yalda. Monday, December 21 in Los Angeles. Friends welcome. Bring a poem, a story or an instrument to share.">
-<meta property="og:title" content="Jay's First Shabeh Yalda">
+<meta name="description" content="Our first Yalda. Monday, December 21 in Los Angeles. Friends welcome. Bring a poem, a story or an instrument to share.">
+<meta property="og:title" content="Our First Shabeh Yalda">
 <meta property="og:description" content="Monday, December 21 in Los Angeles. Pomegranates, poetry and the longest night of the year. Friends welcome. Please RSVP.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:type" content="website">
@@ -608,13 +608,23 @@ summary::after { color: var(--gold-light); }
 
 .band { background: linear-gradient(90deg, rgba(18,7,11,0) 0%, rgba(18,7,11,0.74) 22%, rgba(18,7,11,0.74) 78%, rgba(18,7,11,0) 100%) !important; }
 @media (max-width: 760px) { .band { background: rgba(18,7,11,0.7) !important; } }
+
+/* Poems as shooting stars */
+.flying-poem { top: 0; left: 0; display: flex; align-items: center; transform-origin: 0 50%; }
+.fp-head { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-right: 14px; background: #FFF6E4;
+  box-shadow: 0 0 10px 4px rgba(255,236,200,0.9), 0 0 30px 10px rgba(255,190,140,0.45); }
+.fp-text { flex: none; }
+.fp-fa { color: rgba(255,232,220,0.85); text-shadow: 0 0 14px rgba(255,200,160,0.55); }
+.fp-en { color: rgba(244,214,150,0.72); }
+.fp-tail { flex: none; width: 46vw; height: 2px; margin-left: 16px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255,236,210,0.75), rgba(255,190,150,0.25) 40%, rgba(255,190,150,0)); }
 </style>
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="nav-logo"><span class="fa">یلدا</span> Jay's First Shabeh Yalda</a>
+    <a href="#top" class="nav-logo"><span class="fa">یلدا</span> Our First Shabeh Yalda</a>
     <div class="nav-links" id="navLinks">
       <a href="#hafez" data-sec="hafez">Hafez</a>
       <a href="#night" data-sec="night">The Night</a>
@@ -636,7 +646,7 @@ summary::after { color: var(--gold-light); }
     <div class="hero-content">
       <div class="arch-frame">
         <div class="hero-farsi fa" lang="fa">شب یلدا</div>
-        <h1>Jay's First Shabeh Yalda</h1>
+        <h1>Our First Shabeh Yalda</h1>
         <p class="hero-invite" data-fill="inviteLine"></p>
         <div class="hero-date" data-fill="dateLine"></div>
         <div class="hero-sub">Friends welcome.</div>
@@ -840,7 +850,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
   const fmt = (o) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", ...o }).format(start);
   const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const gcal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
-    action: "TEMPLATE", text: "Jay's First Shabeh Yalda", dates: z(start) + "/" + z(end),
+    action: "TEMPLATE", text: "Our First Shabeh Yalda", dates: z(start) + "/" + z(end),
     details: "Yalda night with " + EVENT.hosts + ". Bring a poem, a story or an instrument to share. " + location.href.split("#")[0],
     location: EVENT.address
   });
@@ -1201,26 +1211,30 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
     const [fa, en, who] = POEMS[pi++ % POEMS.length];
     const el = document.createElement("div");
     el.className = "flying-poem";
-    el.innerHTML = '<div class="fp-fa" lang="fa"></div><div class="fp-en"></div>';
+    el.innerHTML = '<span class="fp-head"></span><div class="fp-text"><div class="fp-fa" lang="fa"></div><div class="fp-en"></div></div><span class="fp-tail"></span>';
     el.querySelector(".fp-fa").textContent = fa;
     el.querySelector(".fp-en").textContent = en + " · " + who;
-    let y; do { y = rand(8, 82); } while (Math.abs(y - lastY) < 18);
-    lastY = y;
-    el.style.top = y + "vh";
     layer.appendChild(el);
-    const w = el.offsetWidth, dur = rand(38000, 52000), rise = rand(-40, 40);
+    // A shooting-star path: from the upper right, falling down and to the left
+    const W = innerWidth, H = innerHeight;
+    const deg = rand(14, 26), rad = deg * Math.PI / 180;
+    let y0; do { y0 = rand(-0.05, 0.45) * H; } while (Math.abs(y0 - lastY) < H * 0.15);
+    lastY = y0;
+    const x0 = rand(0.55, 1.0) * W + 80;
+    const L = Math.max(W, 700) * rand(0.95, 1.25);
+    const x1 = x0 - L * Math.cos(rad), y1 = y0 + L * Math.sin(rad);
+    const rot = `rotate(${-deg}deg)`;
     const anim = el.animate([
-      { transform: `translate(${innerWidth + 40}px, 0)`, opacity: 0 },
-      { opacity: 1, offset: 0.12 },
-      { opacity: 1, offset: 0.85 },
-      { transform: `translate(${-w - 40}px, ${rise}px)`, opacity: 0 }
-    ], { duration: dur, easing: "linear" });
+      { transform: `translate(${x0}px, ${y0}px) ${rot}`, opacity: 0 },
+      { opacity: 1, offset: 0.1 },
+      { opacity: 1, offset: 0.72 },
+      { transform: `translate(${x1}px, ${y1}px) ${rot}`, opacity: 0 }
+    ], { duration: rand(9000, 12000), easing: "cubic-bezier(.35,.1,.6,1)" });
     anim.onfinish = () => el.remove();
   }
   if (!reduce) {
-    flyPoem();
-    setTimeout(flyPoem, 9000);
-    setInterval(() => { if (!document.hidden && layer.childElementCount < 3) flyPoem(); }, 14000);
+    setTimeout(flyPoem, 1500);
+    setInterval(() => { if (!document.hidden && layer.childElementCount < 2) flyPoem(); }, 6500);
   }
 }
 </script>
