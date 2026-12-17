@@ -496,7 +496,7 @@ body::before { display: none; }
 .nav-links a { padding: 10px 14px; border-radius: 999px; color: #EADBC8; text-decoration: none; font-size: .95em; min-height: 44px; display: flex; align-items: center; }
 .nav-links a:hover { background: rgba(228,200,122,0.12); color: #fff; }
 .nav-links a.on { color: var(--gold-light); background: rgba(228,200,122,0.12); }
-.nav-links a[data-sec="rsvp"] { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; margin-right: 6px; }
+.nav-links a[data-sec="rsvp"] { background: linear-gradient(135deg, var(--pom), var(--pom-dark)); color: #fff; margin-left: 6px; }
 @media (max-width: 760px) {
   .nav-inner { padding: 6px 12px 4px; min-height: 0; }
   .nav-logo { font-size: 1em; padding: 4px 0; }
@@ -594,6 +594,20 @@ summary::after { color: var(--gold-light); }
 .footer { color: #BFA99A; padding: 60px 20px 70px; border-top: 1px solid rgba(228,200,122,0.1); }
 .footer .fa { color: var(--rose-light); }
 @media (prefers-reduced-motion: reduce) { .page-sky .stars { animation: none; } .page-sky .stars i { animation: none; opacity: .35; } }
+
+/* ═════════ Milky Way + poetry ═════════ */
+.page-sky canvas { position: absolute; inset: 0; display: block; }
+.hero { background: transparent; }
+.hero .sky .stars { display: none; }
+.hero::after { display: none; }
+.poem-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.flying-poem { position: absolute; left: 0; white-space: nowrap; text-align: center; will-change: transform, opacity; }
+.fp-fa { font-family: 'Amiri', serif; direction: rtl; font-size: clamp(1.4em, 2.6vw, 2.1em); color: rgba(255,226,214,0.62); text-shadow: 0 0 18px rgba(255,190,150,0.35); }
+.fp-en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(.9em, 1.3vw, 1.1em); color: rgba(244,214,150,0.55); margin-top: 2px; letter-spacing: .3px; }
+.band:nth-of-type(even) { background: linear-gradient(180deg, rgba(110,15,34,0.12), rgba(110,15,34,0.03)); }
+
+.band { background: linear-gradient(90deg, rgba(18,7,11,0) 0%, rgba(18,7,11,0.74) 22%, rgba(18,7,11,0.74) 78%, rgba(18,7,11,0) 100%) !important; }
+@media (max-width: 760px) { .band { background: rgba(18,7,11,0.7) !important; } }
 </style>
 </head>
 <body>
@@ -602,16 +616,17 @@ summary::after { color: var(--gold-light); }
   <div class="nav-inner">
     <a href="#top" class="nav-logo"><span class="fa">یلدا</span> Jay's First Shabeh Yalda</a>
     <div class="nav-links" id="navLinks">
-      <a href="#rsvp" data-sec="rsvp">RSVP</a>
+      <a href="#hafez" data-sec="hafez">Hafez</a>
       <a href="#night" data-sec="night">The Night</a>
       <a href="#history" data-sec="history">History</a>
       <a href="#sofreh" data-sec="sofreh">Sofreh</a>
-      <a href="#hafez" data-sec="hafez">Hafez</a>
+      <a href="#rsvp" data-sec="rsvp">RSVP</a>
     </div>
   </div>
 </nav>
 
-<div class="page-sky" aria-hidden="true"><div class="stars"></div></div>
+<div class="page-sky" aria-hidden="true"><canvas id="milkyway"></canvas></div>
+<div class="poem-sky" id="poemSky" aria-hidden="true"></div>
 
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="top">
@@ -640,71 +655,14 @@ summary::after { color: var(--gold-light); }
 
 <main class="container">
 
-<!-- ═══ TAB: RSVP ═══ -->
-<section class="band" id="rsvp">
-  <div class="section">
-    <h2>RSVP</h2>
-    <p class="section-subtitle" data-fill="rsvpBy"></p>
-
-    <form class="rsvp-form" id="rsvpForm" novalidate>
-      <div class="field">
-        <label for="name">Your name</label>
-        <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
-      </div>
-
-      <fieldset class="field">
-        <legend>Can you make it?</legend>
-        <div class="choice-row">
-          <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Yes</span></label>
-          <label class="choice"><input type="radio" name="attending" value="maybe"><span>Maybe</span></label>
-          <label class="choice"><input type="radio" name="attending" value="no"><span>Can't</span></label>
-        </div>
-      </fieldset>
-
-      <div class="field when-yes" id="whenYes">
-        <label>Bringing friends? <span class="hint">(up to 2 guests)</span></label>
-        <div class="stepper">
-          <button type="button" id="minus" aria-label="One fewer guest">−</button>
-          <output id="plusCount" aria-live="polite">0</output>
-          <button type="button" id="plus" aria-label="One more guest">+</button>
-        </div>
-        <div class="guest-names" id="guestNames"></div>
-      </div>
-
-      <div class="field">
-        <label for="contact">Phone or email</label>
-        <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
-      </div>
-
-
-      <div class="field">
-        <label for="note">Note <span class="hint">(optional)</span></label>
-        <textarea id="note" name="note" maxlength="600"></textarea>
-      </div>
-
-      <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button><div class="send-hint" id="sendHint">Opens your email app with your RSVP filled in.</div></div>
-      <div class="form-msg" id="formMsg" role="status"></div>
-    </form>
-
-    <div class="thanks" id="thanks" hidden>
-      <span class="fa" lang="fa">یلدا مبارک</span>
-      <div class="big" id="thanksTitle"></div>
-      <p id="thanksBody"></p>
-      <div class="send-step">
-        <b>One more step:</b> your email app should have opened with your RSVP written out. Press send there so it reaches us.
-        <div class="send-alt">Didn't open? <a href="#" id="mailAgain">Try again</a>, <button type="button" class="linkish" id="copyRsvp">copy your RSVP</button>, or email it to <span data-fill="rsvpEmail"></span>.</div>
-      </div>
-      <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
-    </div>
-  </div>
-
-  <div class="detail-grid">
-    <div class="detail"><div class="d-label">When</div><div class="d-main" data-fill="dateShort"></div><div class="d-note" data-fill="timeLine"></div></div>
-    <div class="detail"><div class="d-label">Where</div><div class="d-main" data-fill="address"></div><div class="d-note"><a href="#" data-fill="mapLink" target="_blank" rel="noopener">Open in Maps</a></div></div>
-    <div class="detail"><div class="d-label">Bring</div><div class="d-main">Something to share</div><div class="d-note">A poem, a story, an instrument, a memory. Anything that means something to you. We'll go around and share them during the evening.</div></div>
-    <div class="detail"><div class="d-label">Wear</div><div class="d-main">Come ready to relax and be comfortable</div><div class="d-note">We'll be on cushions on the floor.</div></div>
+<!-- ═══ TAB: FAL-E HAFEZ ═══ -->
+<section class="band" id="hafez">
+  <div class="night-band">
+    <div class="sky" aria-hidden="true"><div class="dawn"></div><div class="stars"></div><div class="sun"></div></div>
+    <h2><span class="fa" lang="fa">فال حافظ</span>Fal-e Hafez</h2>
+    <p class="lead">On Yalda, people make a wish, open the poems of Hafez to a random page, and read what comes up as their fortune. Make a wish and try it.</p>
+    <div class="fal-card" id="falCard"><div class="en">Make a wish, then open the Divan. You'll get a verse from Hafez and what it means for you.</div></div>
+    <button class="btn gold" id="falBtn" type="button">Open the Divan</button>
   </div>
 </section>
 
@@ -771,14 +729,71 @@ summary::after { color: var(--gold-light); }
   </div>
 </section>
 
-<!-- ═══ TAB: FAL-E HAFEZ ═══ -->
-<section class="band" id="hafez">
-  <div class="night-band">
-    <div class="sky" aria-hidden="true"><div class="dawn"></div><div class="stars"></div><div class="sun"></div></div>
-    <h2><span class="fa" lang="fa">فال حافظ</span>Fal-e Hafez</h2>
-    <p class="lead">On Yalda, people make a wish, open the poems of Hafez to a random page, and read what comes up as their fortune. Make a wish and try it.</p>
-    <div class="fal-card" id="falCard"><div class="en">Make a wish, then open the Divan. You'll get a verse from Hafez and what it means for you.</div></div>
-    <button class="btn gold" id="falBtn" type="button">Open the Divan</button>
+<!-- ═══ TAB: RSVP ═══ -->
+<section class="band" id="rsvp">
+  <div class="section">
+    <h2>RSVP</h2>
+    <p class="section-subtitle" data-fill="rsvpBy"></p>
+
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
+      </div>
+
+      <fieldset class="field">
+        <legend>Can you make it?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="attending" value="maybe"><span>Maybe</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no"><span>Can't</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field when-yes" id="whenYes">
+        <label>Bringing friends? <span class="hint">(up to 2 guests)</span></label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="One fewer guest">−</button>
+          <output id="plusCount" aria-live="polite">0</output>
+          <button type="button" id="plus" aria-label="One more guest">+</button>
+        </div>
+        <div class="guest-names" id="guestNames"></div>
+      </div>
+
+      <div class="field">
+        <label for="contact">Phone or email</label>
+        <input type="text" id="contact" name="contact" autocomplete="email" maxlength="120" required>
+      </div>
+
+
+      <div class="field">
+        <label for="note">Note <span class="hint">(optional)</span></label>
+        <textarea id="note" name="note" maxlength="600"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">Send RSVP</button><div class="send-hint" id="sendHint">Opens your email app with your RSVP filled in.</div></div>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <span class="fa" lang="fa">یلدا مبارک</span>
+      <div class="big" id="thanksTitle"></div>
+      <p id="thanksBody"></p>
+      <div class="send-step">
+        <b>One more step:</b> your email app should have opened with your RSVP written out. Press send there so it reaches us.
+        <div class="send-alt">Didn't open? <a href="#" id="mailAgain">Try again</a>, <button type="button" class="linkish" id="copyRsvp">copy your RSVP</button>, or email it to <span data-fill="rsvpEmail"></span>.</div>
+      </div>
+      <p><a href="#" data-fill="calLink" target="_blank" rel="noopener">Add to calendar</a> · <a href="#" id="editRsvp">Change my answer</a></p>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail"><div class="d-label">When</div><div class="d-main" data-fill="dateShort"></div><div class="d-note" data-fill="timeLine"></div></div>
+    <div class="detail"><div class="d-label">Where</div><div class="d-main" data-fill="address"></div><div class="d-note"><a href="#" data-fill="mapLink" target="_blank" rel="noopener">Open in Maps</a></div></div>
+    <div class="detail"><div class="d-label">Bring</div><div class="d-main">Something to share</div><div class="d-note">A poem, a story, an instrument, a memory. Anything that means something to you. We'll go around and share them during the evening.</div></div>
+    <div class="detail"><div class="d-label">Wear</div><div class="d-main">Come ready to relax and be comfortable</div><div class="d-note">We'll be on cushions on the floor.</div></div>
   </div>
 </section>
 
@@ -860,7 +875,7 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
   });
 
   // Stars
-  document.querySelectorAll(".sky .stars, .page-sky .stars").forEach((stars) => {
+  document.querySelectorAll(".night-band .sky .stars").forEach((stars) => {
     for (let i = 0; i < 70; i++) {
       const s = document.createElement("i");
       s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
@@ -1064,6 +1079,150 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
   } catch (_) {}
   syncAttending();
 })();
+
+/* ═══════════ Milky Way sky + drifting poetry ═══════════ */
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.getElementById("milkyway");
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, D = 0, dpr = 1, field = null, bright = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const TINTS = ["255,246,230", "255,236,210", "214,226,255", "255,214,170", "235,225,255"];
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    D = Math.ceil(Math.hypot(W, H) * 1.15);              // square big enough to rotate inside
+    field = document.createElement("canvas");
+    field.width = field.height = Math.round(D * dpr);
+    const f = field.getContext("2d");
+    f.scale(dpr, dpr);
+    const c = D / 2, ang = -0.55;                          // Milky Way runs lower-left to upper-right
+    const ux = Math.cos(ang), uy = Math.sin(ang), px = -uy, py = ux;
+    const along = (t, o) => [c + ux * t + px * o, c + uy * t + py * o];
+
+    // Glow of the band: layered soft clouds
+    f.globalCompositeOperation = "lighter";
+    const clouds = [["255,214,190", .05], ["190,140,220", .04], ["255,180,130", .035], ["150,170,255", .03]];
+    for (let i = 0; i < 260; i++) {
+      const t = rand(-D / 2, D / 2), o = gauss() * D * 0.07, [x, y] = along(t, o);
+      const r = rand(D * 0.03, D * 0.11), [col, a] = clouds[i % clouds.length];
+      const g = f.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+      f.fillStyle = g; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill();
+    }
+    // Dark dust lanes down the middle
+    f.globalCompositeOperation = "source-over";
+    for (let i = 0; i < 120; i++) {
+      const t = rand(-D / 2, D / 2), o = gauss() * D * 0.018 + D * 0.01, [x, y] = along(t, o);
+      const r = rand(D * 0.012, D * 0.04);
+      const g = f.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(14,5,9,0.35)"); g.addColorStop(1, "rgba(14,5,9,0)");
+      f.fillStyle = g; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill();
+    }
+    // Star dust: dense in the band, sparse elsewhere
+    f.globalCompositeOperation = "lighter";
+    const dust = Math.round(D * D / 420), scatter = Math.round(D * D / 2600);
+    for (let i = 0; i < dust + scatter; i++) {
+      let x, y;
+      if (i < dust) [x, y] = along(rand(-D / 2, D / 2), gauss() * D * 0.075);
+      else { x = rand(0, D); y = rand(0, D); }
+      const r = Math.random() < 0.97 ? rand(0.25, 0.8) : rand(0.8, 1.4);
+      f.fillStyle = `rgba(${TINTS[(Math.random() * TINTS.length) | 0]},${rand(0.25, 0.9).toFixed(2)})`;
+      f.beginPath(); f.arc(x, y, r, 0, 7); f.fill();
+    }
+    // Bright twinkling stars, drawn every frame
+    bright = [];
+    const nb = Math.round(D * D / 15000);
+    for (let i = 0; i < nb; i++) {
+      const inBand = Math.random() < 0.45;
+      const [x, y] = inBand ? along(rand(-D / 2, D / 2), gauss() * D * 0.09) : [rand(0, D), rand(0, D)];
+      bright.push({ x, y, r: rand(0.8, 1.7), tint: TINTS[(Math.random() * TINTS.length) | 0], ph: rand(0, 6.28), sp: rand(0.6, 2.2) });
+    }
+  }
+
+  let shoot = null, nextShoot = performance.now() + rand(4000, 9000), last = 0;
+  function frame(now) {
+    if (!reduce) requestAnimationFrame(frame);
+    if (now - last < 33) return;                          // ~30 fps is plenty
+    last = now;
+    const t = now / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(reduce ? 0 : t * 0.006);                    // the sky slowly turns
+    ctx.translate(-D / 2, -D / 2);
+    ctx.drawImage(field, 0, 0, D, D);
+    ctx.globalCompositeOperation = "lighter";
+    for (const s of bright) {
+      const a = reduce ? 0.8 : 0.45 + 0.55 * Math.abs(Math.sin(t * s.sp + s.ph));
+      const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4);
+      g.addColorStop(0, `rgba(${s.tint},${a})`); g.addColorStop(0.25, `rgba(${s.tint},${a * 0.5})`); g.addColorStop(1, `rgba(${s.tint},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 4, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    // Shooting star now and then
+    if (!reduce) {
+      if (!shoot && now > nextShoot) {
+        shoot = { x: rand(W * 0.2, W * 1.0), y: rand(-20, H * 0.4), vx: -rand(9, 14), vy: rand(4, 7), life: 0 };
+      }
+      if (shoot) {
+        shoot.life++; shoot.x += shoot.vx; shoot.y += shoot.vy;
+        const fade = Math.max(0, 1 - shoot.life / 38);
+        const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 10, shoot.y - shoot.vy * 10);
+        g.addColorStop(0, `rgba(255,244,220,${0.9 * fade})`); g.addColorStop(1, "rgba(255,244,220,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath();
+        ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x - shoot.vx * 10, shoot.y - shoot.vy * 10); ctx.stroke();
+        if (fade <= 0) { shoot = null; nextShoot = now + rand(6000, 14000); }
+      }
+    }
+  }
+  build();
+  requestAnimationFrame(frame);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) requestAnimationFrame(frame); }, 200); });
+
+  // Lines of poetry drifting across the sky
+  const POEMS = [
+    ["بنی آدم اعضای یک پیکرند", "The children of Adam are limbs of one body", "Saadi"],
+    ["ما ز دریاییم و دریا می‌رویم", "We come from the sea, and to the sea we return", "Rumi"],
+    ["صبح امید که شد معتکف پردهٔ غیب", "The dawn of hope is waiting behind the veil", "Hafez"],
+    ["گو برون آی که کار شب تار آخر شد", "Tell it to come out: the dark night is over", "Hafez"],
+    ["یوسف گم گشته باز آید به کنعان غم مخور", "Lost Joseph will come home to Canaan. Do not grieve.", "Hafez"],
+    ["هرگز نمیرد آن که دلش زنده شد به عشق", "One whose heart is alive with love never dies", "Hafez"],
+    ["دریاب دمی که با طرب می‌گذرد", "Catch the moment that passes in joy", "Khayyam"],
+    ["عشق پیدا شد و آتش به همه عالم زد", "Love appeared and set the whole world on fire", "Hafez"]
+  ];
+  const layer = document.getElementById("poemSky");
+  let pi = Math.floor(Math.random() * POEMS.length), lastY = -1;
+  function flyPoem() {
+    const [fa, en, who] = POEMS[pi++ % POEMS.length];
+    const el = document.createElement("div");
+    el.className = "flying-poem";
+    el.innerHTML = '<div class="fp-fa" lang="fa"></div><div class="fp-en"></div>';
+    el.querySelector(".fp-fa").textContent = fa;
+    el.querySelector(".fp-en").textContent = en + " · " + who;
+    let y; do { y = rand(8, 82); } while (Math.abs(y - lastY) < 18);
+    lastY = y;
+    el.style.top = y + "vh";
+    layer.appendChild(el);
+    const w = el.offsetWidth, dur = rand(38000, 52000), rise = rand(-40, 40);
+    const anim = el.animate([
+      { transform: `translate(${innerWidth + 40}px, 0)`, opacity: 0 },
+      { opacity: 1, offset: 0.12 },
+      { opacity: 1, offset: 0.85 },
+      { transform: `translate(${-w - 40}px, ${rise}px)`, opacity: 0 }
+    ], { duration: dur, easing: "linear" });
+    anim.onfinish = () => el.remove();
+  }
+  if (!reduce) {
+    flyPoem();
+    setTimeout(flyPoem, 9000);
+    setInterval(() => { if (!document.hidden && layer.childElementCount < 3) flyPoem(); }, 14000);
+  }
+}
 </script>
 </body>
 </html>
