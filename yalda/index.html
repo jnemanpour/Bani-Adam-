@@ -689,9 +689,9 @@ const EVENT = {
   ]
 };
 
-/* RSVP storage: Supabase table "yalda_rsvps" (insert-only for the public).
-   Leave url empty to run the page as a design preview. */
-const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
+/* RSVPs go to Formspree, which emails each one to the hosts and keeps a list.
+   Paste the form ID (the part after formspree.io/f/). Empty = preview mode. */
+const FORMSPREE_ID = "";
 
 /* ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -820,7 +820,7 @@ const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
   }
   form.querySelectorAll('input[name=attending]').forEach((r) => r.addEventListener("change", syncAttending));
 
-  const configured = !!(RSVP_BACKEND.supabaseUrl && RSVP_BACKEND.supabaseAnonKey);
+  const configured = !!FORMSPREE_ID;
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -844,15 +844,19 @@ const RSVP_BACKEND = { supabaseUrl: "", supabaseAnonKey: "" };
     const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       if (configured) {
-        const res = await fetch(RSVP_BACKEND.supabaseUrl.replace(/\/$/, "") + "/rest/v1/yalda_rsvps", {
+        const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: RSVP_BACKEND.supabaseAnonKey,
-            Authorization: "Bearer " + RSVP_BACKEND.supabaseAnonKey,
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify(row)
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: "Yalda RSVP: " + row.name + " (" + row.attending + (row.plus_ones ? ", +" + row.plus_ones : "") + ")",
+            Name: row.name,
+            Coming: row.attending,
+            "Plus-ones": row.plus_ones,
+            "Plus-one names": row.plus_one_names.join(", ") || "none",
+            Contact: row.contact,
+            "Sharing": row.bringing || "",
+            Note: row.note || ""
+          })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
       } else {
