@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shab-e Yalda · The Longest Night</title>
 <meta name="claude:search" content="An invitation page for a Shab-e Yalda winter solstice gathering, with an RSVP form for guests and their plus-ones. It covers the history and traditions of Yalda and has a Fal-e Hafez poetry fortune button. Dark burgundy and candlelit pomegranate artwork with cream section cards.">
-<meta name="description" content="Join us for Shab-e Yalda, the longest night of the year. Monday, December 21. Pomegranates, poetry and staying up until the light comes back.">
+<meta name="description" content="A Yalda soirée on the longest night of the year. Monday, December 21. Lounging, pomegranates, poetry and candlelight.">
 <meta property="og:title" content="Shab-e Yalda · The Longest Night">
-<meta property="og:description" content="Monday, December 21 · Pomegranates, Hafez and good company until the light returns. Please RSVP.">
+<meta property="og:description" content="A Yalda soirée · Monday, December 21 · Lounging on cushions, pomegranates, Hafez and candlelight. Please RSVP.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -281,6 +281,17 @@ a { color: var(--pom); }
 .trad .name .fa { color: var(--garnet); font-weight: 400; margin-left: 6px; font-size: 1.05em; }
 .trad p { font-size: .9em; color: var(--text-medium); margin-top: 4px; }
 
+/* Sofreh */
+.sofreh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+.sofreh-item { background: linear-gradient(135deg, var(--gold-pale), var(--warm-white)); border: 1px solid rgba(196,154,60,0.2); border-radius: 14px; padding: 14px 18px; }
+.sofreh-item .s-name { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--text-dark); }
+.sofreh-item .s-name .fa { color: var(--garnet); font-weight: 400; margin-left: 4px; }
+.sofreh-item .s-what { font-size: .9em; color: var(--text-medium); }
+.etiquette { list-style: none; display: grid; gap: 8px; }
+.etiquette li { color: var(--text-medium); padding-left: 22px; position: relative; }
+.etiquette li::before { content: ''; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--pom); }
+.etiquette b { color: var(--text-dark); font-weight: 500; }
+
 /* Dark band (Fal-e Hafez) */
 .night-band {
   position: relative; background: var(--night-grad); color: #fff; border-radius: 20px; padding: 44px 34px;
@@ -366,6 +377,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
     <ul class="nav-links">
       <li><a href="#details">The Night</a></li>
       <li><a href="#history">History</a></li>
+      <li><a href="#sofreh">The Sofreh</a></li>
       <li><a href="#traditions">Traditions</a></li>
       <li><a href="#hafez">Fal-e Hafez</a></li>
       <li class="keep"><a href="#rsvp" class="cta">RSVP</a></li>
@@ -382,11 +394,11 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
   <div class="hero-text">
   <div class="hero-content">
     <div class="arch-frame">
-      <div class="hero-eyebrow">You're invited to</div>
+      <div class="hero-eyebrow">A Yalda Soirée</div>
       <div class="hero-farsi fa" lang="fa">شب یلدا</div>
       <h1>Shab-e Yalda<em>The Longest Night</em></h1>
       <div class="hero-date" data-fill="dateLine"></div>
-      <div class="hero-sub">Pomegranates · Poetry · Candlelight · Staying up for the sun</div>
+      <div class="hero-sub">An evening of lounging on cushions, pomegranates, poetry and candlelight</div>
       <div class="hero-ornament">
         <span class="line"></span>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12.5 7.5L20 10L12.5 12.5L10 20L7.5 12.5L0 10L7.5 7.5L10 0Z" fill="currentColor"/></svg>
@@ -405,8 +417,8 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
 
 <!-- ═══ THE NIGHT ═══ -->
 <section class="section" id="details">
-  <h2><span class="fa" lang="fa">بفرمایید</span>Join Us for the Night</h2>
-  <p class="section-subtitle">On the longest night of the year we'll gather, eat, read Hafez and keep each other company until the light comes back.</p>
+  <h2><span class="fa" lang="fa">بفرمایید</span>Join Us for a Soirée</h2>
+  <p class="section-subtitle">Not a dinner party. A long, slow night on the floor cushions with good people, a sofreh full of red fruit, tea that keeps coming, and Hafez passed hand to hand.</p>
 
   <div class="detail-grid">
     <div class="detail">
@@ -434,7 +446,8 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
   <h3>How the Night Unfolds</h3>
   <ol class="timeline" id="timeline"></ol>
 
-  <div class="tip"><strong>Kids, elders, first-timers:</strong> all welcome. Yalda is a family night. You don't need to know anything about it to come. Just show up hungry.</div>
+  <div class="tip"><strong>Soirée style:</strong> we'll be lounging Persian style, on cushions and rugs around a low sofreh. Shoes come off at the door, so wear socks you like. Chairs are there for anyone who wants one.</div>
+  <div class="tip"><strong>First Yalda?</strong> You don't need to know anything to come. Just show up hungry and ready to stay a while.</div>
 </section>
 
 <!-- ═══ BY THE NUMBERS ═══ -->
@@ -474,6 +487,35 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
     <div class="en">"The dawn of hope has hidden behind the veil.<br>Tell it to come out: the work of the dark night is done."</div>
     <div class="src">Hafez</div>
   </div>
+</section>
+
+<!-- ═══ SOFREH ═══ -->
+<section class="section" id="sofreh">
+  <h2><span class="fa" lang="fa">سفره</span>Sofreh Style</h2>
+  <p class="section-subtitle">How Persians have gathered to eat for centuries: low, close and generous.</p>
+
+  <p class="body">A <em>sofreh</em> (also written <em>sofra</em>) is the cloth spread out for a meal. In Persian homes it often goes right on the carpet, and everyone sits around it on the floor, leaning back on firm cushions called <em>poshti</em>. The cloth itself can be simple cotton, or for special nights a <em>termeh</em>: hand-woven silk and wool in deep reds and golds, often with the paisley <em>boteh</em> pattern.</p>
+  <p class="body">There's no head of the table and no fixed seats. Dishes go down the middle, everyone reaches, and plates keep getting filled whether you asked or not. That's why a sofreh feels so relaxed: you stretch out, talk across the cloth and stay as long as you like. On Yalda the whole night happens around it.</p>
+
+  <div class="sofreh-grid">
+    <div class="sofreh-item"><div class="s-name">Anar <span class="fa" lang="fa">انار</span></div><div class="s-what">Pomegranates, whole and as glistening bowls of seeds with golpar and salt.</div></div>
+    <div class="sofreh-item"><div class="s-name">Hendevaneh <span class="fa" lang="fa">هندوانه</span></div><div class="s-what">Watermelon, the red heart of summer saved for winter.</div></div>
+    <div class="sofreh-item"><div class="s-name">Khormaloo <span class="fa" lang="fa">خرمالو</span></div><div class="s-what">Persimmons, soft and sweet, at their best in December.</div></div>
+    <div class="sofreh-item"><div class="s-name">Ajil-e Shab-e Yalda <span class="fa" lang="fa">آجیل</span></div><div class="s-what">The Yalda mix: pistachios, almonds, hazelnuts, roasted chickpeas, raisins, dried figs and mulberries.</div></div>
+    <div class="sofreh-item"><div class="s-name">Chai &amp; nabat <span class="fa" lang="fa">چای و نبات</span></div><div class="s-what">Brewed black tea from the samovar, with saffron rock-candy sticks to stir in.</div></div>
+    <div class="sofreh-item"><div class="s-name">Shirini <span class="fa" lang="fa">شیرینی</span></div><div class="s-what">Persian pastries: baklava, rosewater cookies, saffron sweets.</div></div>
+    <div class="sofreh-item"><div class="s-name">Winter fruit <span class="fa" lang="fa">میوه</span></div><div class="s-what">Oranges, tangerines and limoo shirin (sweet lemons) piled high.</div></div>
+    <div class="sofreh-item"><div class="s-name">Candles &amp; the Divan</div><div class="s-what">Candlelight down the middle, and a copy of Hafez within reach.</div></div>
+  </div>
+
+  <h3>Sofreh etiquette, the short version</h3>
+  <ul class="etiquette">
+    <li><b>Shoes off.</b> The sofreh is on the rug, and the rug is where people sit.</li>
+    <li><b>Don't step over the cloth.</b> Walk around it, even if it's the long way.</li>
+    <li><b>Expect taarof.</b> You'll be offered seconds, then thirds. Saying no once is polite. Saying no three times means no.</li>
+    <li><b>Your tea glass will be refilled.</b> Leave a little in the glass, or turn it over, when you're done.</li>
+    <li><b>Lean back.</b> Lounging isn't rude here. It's the point.</li>
+  </ul>
 </section>
 
 <!-- ═══ TRADITIONS ═══ -->
@@ -567,6 +609,7 @@ details p { color: var(--text-medium); font-size: .94em; margin-top: 8px; }
   <h2>Good to Know</h2>
   <details><summary>I've never been to a Yalda night. What do I do?</summary><p>Eat, talk, listen to poetry, and stay as late as you like. There's no ceremony to follow. If you want to join in, read a verse when the Hafez comes around.</p></details>
   <details><summary>Do I need to stay up until sunrise?</summary><p>Not at all. Traditionally families stayed up past midnight, and some went all the way to dawn. Come and go whenever suits you.</p></details>
+  <details><summary>Will I really be sitting on the floor?</summary><p>If you want to. There will be plenty of cushions and poshti to lean on, plus chairs and the sofa for anyone who prefers them.</p></details>
   <details><summary>Can I bring my kids?</summary><p>Yes. Yalda has always been a night for the whole family. Just count them in your +1s.</p></details>
   <details><summary>What should I say?</summary><p><span class="fa" lang="fa">یلدا مبارک</span> <em>Yalda mobarak</em>, "happy Yalda." That's all you need.</p></details>
 </section>
@@ -591,17 +634,17 @@ const EVENT = {
   timeLine: "7:00 pm until late",
   place: "Our home, Los Angeles",
   placeNote: "We'll text or email the address once you RSVP.",
-  dress: "Something red",
-  dressNote: "Pomegranate, garnet, burgundy. Any shade counts.",
+  dress: "Lounge-chic, in red",
+  dressNote: "Velvet, silk, cashmere, anything cozy you'd still want in photos. Pomegranate, garnet or burgundy if you have it. Shoes come off at the door.",
   bring: "Just yourself",
   bringNote: "If you'd like, bring a dessert, some ajil, or a poem to read.",
   rsvpBy: "Kindly reply by Saturday, December 19",
   schedule: [
-    ["7:00", "Doors open", "Tea, ajil and candlelight. Find a cozy spot."],
-    ["8:00", "Dinner", "A Persian spread: rice, stews and everything that goes with them."],
-    ["9:30", "Fruit & sweets", "Pomegranate seeds and watermelon, the main event."],
-    ["10:00", "Fal-e Hafez", "We pass around the Divan. Make a wish and read your verse."],
-    ["Late", "Stories until the light", "Music, games and stories for whoever's still awake."]
+    ["7:00", "Arrive & sink in", "Shoes off, chai poured, ajil out. Find a cushion and get comfortable."],
+    ["8:00", "The sofreh fills up", "Persian dishes to graze on, all night, no seating chart."],
+    ["9:30", "Red fruit", "Pomegranate seeds and watermelon come out, the heart of Yalda."],
+    ["10:00", "Fal-e Hafez", "The Divan goes around the room. Make a wish and read your verse."],
+    ["Late", "Lounging until the light", "Candlelight, music and stories for whoever's still awake."]
   ]
 };
 
@@ -623,9 +666,9 @@ const RSVP_BACKEND = {
     const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const p = new URLSearchParams({
       action: "TEMPLATE",
-      text: "Shab-e Yalda · The Longest Night",
+      text: "Shab-e Yalda Soirée",
       dates: z(start) + "/" + z(end),
-      details: "Pomegranates, poetry and candlelight with " + EVENT.hosts + ". Wear something red. " + location.href.split("#")[0],
+      details: "A Yalda soirée with " + EVENT.hosts + ": lounging, pomegranates, poetry and candlelight. Lounge-chic in red. " + location.href.split("#")[0],
       location: EVENT.place
     });
     return "https://calendar.google.com/calendar/render?" + p.toString();
