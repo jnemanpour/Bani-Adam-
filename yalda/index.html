@@ -968,11 +968,50 @@ const RSVP_EMAIL = "jay@thenemangroup.com";
      "A meeting or reunion you've hoped for is in your future. Be grateful and open."],
     ["در ازل پرتو حسنت ز تجلی دم زد<br>عشق پیدا شد و آتش به همه عالم زد",
      "In the beginning, the light of your beauty shone out,<br>love appeared, and set the whole world on fire.",
-     "Something beautiful is starting. Let yourself be moved by it."]
+     "Something beautiful is starting. Let yourself be moved by it."],
+    ["الا یا ایها الساقی ادر کاسا و ناولها<br>که عشق آسان نمود اول ولی افتاد مشکل‌ها",
+     "O cupbearer, pass the cup around and hand it to me,<br>for love looked easy at first, but then came the hard parts.",
+     "What feels hard right now is part of a love worth having. Keep going."],
+    ["بیا تا گل برافشانیم و می در ساغر اندازیم<br>فلک را سقف بشکافیم و طرحی نو دراندازیم",
+     "Come, let us scatter roses and pour wine into the cup,<br>split open the roof of the sky, and draw up something new.",
+     "This is your year for a bold fresh start. Begin it."],
+    ["دوش دیدم که ملائک در میخانه زدند<br>گل آدم بسرشتند و به پیمانه زدند",
+     "Last night I saw the angels knocking at the tavern door.<br>They kneaded the clay of Adam and shaped it into a cup.",
+     "You were made for joy. Let yourself have it."],
+    ["حافظ از باد خزان در چمن دهر مرنج<br>فکر معقول بفرما گل بی خار کجاست",
+     "Hafez, don't be hurt by the autumn wind in the garden of the world.<br>Think it through: where is the rose without a thorn?",
+     "Take the good with the hard. The rose is still yours."],
+    ["آسایش دو گیتی تفسیر این دو حرف است<br>با دوستان مروت با دشمنان مدارا",
+     "The peace of both worlds comes down to these two words:<br>kindness with friends, patience with enemies.",
+     "Generosity and patience will bring you peace this year."],
+    ["روز هجران و شب فرقت یار آخر شد<br>زدم این فال و گذشت اختر و کار آخر شد",
+     "The days apart and the nights of missing you are over.<br>I read this fortune, the bad star passed, and the waiting is done.",
+     "A long wait is ending. Something you've hoped for is close."],
+    ["ستاره‌ای بدرخشید و ماه مجلس شد<br>دل رمیده ما را رفیق و مونس شد",
+     "A star shone out and became the moon of the gathering,<br>a friend and comfort to our restless heart.",
+     "Someone will light up your life. Maybe they're in this room."],
+    ["مژده ای دل که مسیحا نفسی می‌آید<br>که ز انفاس خوشش بوی کسی می‌آید",
+     "Good news, my heart: one with a healing breath is coming,<br>and on that sweet breath comes the scent of someone dear.",
+     "Healing and good news are on their way to you."],
+    ["سال‌ها دل طلب جام جم از ما می‌کرد<br>وان چه خود داشت ز بیگانه تمنا می‌کرد",
+     "For years my heart begged me for the magic cup of Jamshid,<br>asking strangers for what it already had.",
+     "What you're searching for is already yours. Look closer to home."],
+    ["بنشین بر لب جوی و گذر عمر ببین<br>کاین اشارت ز جهان گذران ما را بس",
+     "Sit by the stream and watch life flow past.<br>This one sign of a passing world is enough for us.",
+     "Slow down. The best of this year is in the small moments."],
+    ["شب قدر است و طی شد نامه هجر<br>سلام فیه حتی مطلع الفجر",
+     "This is a blessed night, and the letter of separation is folded away.<br>There is peace in it until the break of dawn.",
+     "A hard chapter is closing. Peace stays with you until the light comes."],
   ];
-  let lastFal = -1;
+  // Deal fortunes like a shuffled deck: no repeats until every one has come up
+  let deck = [], lastFal = -1;
   $("#falBtn").addEventListener("click", () => {
-    let i; do { i = Math.floor(Math.random() * FAL.length); } while (i === lastFal);
+    if (!deck.length) {
+      deck = FAL.map((_, k) => k);
+      for (let k = deck.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [deck[k], deck[r]] = [deck[r], deck[k]]; }
+      if (deck[deck.length - 1] === lastFal) deck.unshift(deck.pop());
+    }
+    const i = deck.pop();
     lastFal = i;
     const c = $("#falCard");
     c.classList.remove("reveal"); void c.offsetWidth; c.classList.add("reveal");
