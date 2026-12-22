@@ -143,7 +143,9 @@ form .btn{margin-top:22px;background:var(--sun)}
 </dialog>
 <script>
 {
-// Same delivery as the Yalda page: Formspree first, the guest's email app as the fallback.
+// RSVPs go to a Google Sheet (scripts/rsvp/Code.gs saves the row and emails Jay). If that fails, Formspree;
+// if that fails too, the guest's own email app.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwmweOmLUEDrxAK0_cc2QNmvCDKK4d-qfeKw89WWYU9ZXf8qYWMIPVPirnbf_7NwjCMJQ/exec";
 const FORMSPREE_ID = "xqpbdegj", RSVP_EMAIL = "jay@thenemangroup.com";
 const START = Date.UTC(2027, 0, 1, 3, 30), MIDNIGHT = Date.UTC(2027, 0, 1, 8); // Pacific
 const WHERE = "2137 Kerwood Ave, Los Angeles, CA 90025";
@@ -219,7 +221,12 @@ form.onsubmit = async (e) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return bad("Please add a valid email address.", "email");
   $("msg").textContent = ""; $("send").disabled = true; $("send").textContent = "Sending…";
   let sent = false;
-  try {
+  try { // a plain-text body, so the browser needs no preflight, which Apps Script can't answer
+    const res = await fetch(SHEET_URL, { method: "POST", signal: AbortSignal.timeout?.(15000),
+      body: JSON.stringify({ name: r.name, coming: ANSWER[r.attending], guests: r.guests, email: r.email, note: r.note }) });
+    sent = res.ok && (await res.json()).ok === true;
+  } catch {}
+  if (!sent) try {
     const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: subject(r), Name: r.name, Coming: ANSWER[r.attending], Guests: r.guests, email: r.email, Note: r.note }) });
     sent = res.ok;
